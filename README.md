@@ -4,6 +4,15 @@
 
 **MiTemplateSub-XUI** is a collection of modern, premium subscription-page themes for [3x-ui](https://github.com/MHSanaei/3x-ui) / Sanaei Panel — including **Signal**, a new network-operations-console styled theme with a live traffic gauge.
 
+<img width="1499" height="2560" alt="2" src="https://github.com/user-attachments/assets/891dcfae-6fd1-466f-9e56-c497cc9ba7d8" />
+
+<img width="1689" height="2560" alt="3" src="https://github.com/user-attachments/assets/48d654c9-9ea0-410f-be45-d4265ed3cff5" />
+
+<img width="1671" height="2560" alt="4" src="https://github.com/user-attachments/assets/2317730b-b8b5-4919-bd5f-1f6772627a44" />
+
+<img width="1697" height="2560" alt="1" src="https://github.com/user-attachments/assets/1047b317-f0d1-4dba-9961-f0132e37d83c" />
+
+
 ---
 
 ## 🇮🇷 راهنمای نصب (فارسی)
