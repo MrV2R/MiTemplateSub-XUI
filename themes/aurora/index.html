@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTemplateSub-XUI · Aurora</title>
+<style>
+/* =====================================================================
+   Aurora — soft gradient-mesh glass theme
+   Signature: a glowing liquid meter floating on drifting aurora light,
+   like looking at your connection through frosted glass at night.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --font-display:'Poppins','Vazirmatn',sans-serif;
+  --font-body:'Inter','Vazirmatn',sans-serif;
+  --font-mono:'IBM Plex Mono','Vazirmatn',monospace;
+  --radius-sm:14px; --radius-md:20px; --radius-lg:28px;
+  --ease:cubic-bezier(.16,1,.3,1);
+
+  --violet:#8B5CF6; --pink:#F472B6; --cyan:#22D3EE;
+  --bg:#0E0B22;
+  --surface:rgba(255,255,255,.06);
+  --surface-solid:#1B1638;
+  --border:rgba(255,255,255,.12);
+  --text:#F5F3FF;
+  --text-secondary:#B7B0D6;
+  --text-faint:#7A749E;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:var(--font-body);
+  background:var(--bg);
+  position:relative; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before, body::after{
+  content:''; position:fixed; width:60vmax; height:60vmax; border-radius:50%;
+  filter:blur(90px); opacity:.35; z-index:0; pointer-events:none;
+}
+body::before{ background:var(--violet); top:-20vmax; left:-15vmax; animation:drift1 22s ease-in-out infinite alternate; }
+body::after{ background:var(--pink); bottom:-25vmax; right:-15vmax; animation:drift2 26s ease-in-out infinite alternate; }
+@keyframes drift1{ from{transform:translate(0,0);} to{transform:translate(6vmax,8vmax);} }
+@keyframes drift2{ from{transform:translate(0,0);} to{transform:translate(-6vmax,-6vmax);} }
+
+::selection{background:var(--pink); color:#1B1638;}
+
+.container{max-width:560px; margin:0 auto; padding:20px 18px 40px; position:relative; z-index:1;}
+
+.header{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 2px 22px;}
+.id-block{display:flex; align-items:center; gap:12px; min-width:0;}
+.avatar{
+  flex:none; width:44px; height:44px; border-radius:15px;
+  background:linear-gradient(140deg, var(--violet), var(--pink) 60%, var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; color:#1B1638; font-size:1.1rem;
+}
+.header h1{font-family:var(--font-display); font-size:1.05rem; font-weight:600; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.eyebrow{font-size:.72rem; color:var(--text-faint); margin:2px 0 0;}
+.btn-icon{
+  flex:none; width:42px; height:42px; border-radius:14px;
+  border:1px solid var(--border); background:var(--surface); backdrop-filter:blur(16px);
+  color:var(--text); font-size:1rem; display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.btn-icon:active{transform:scale(.94);}
+
+.card{
+  background:var(--surface); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border); border-radius:var(--radius-lg);
+  box-shadow:0 20px 50px -30px rgba(0,0,0,.6);
+}
+.card-header{display:flex; align-items:center; justify-content:space-between; padding:20px 22px 0;}
+.card-header h2{font-family:var(--font-display); font-size:.95rem; font-weight:600; margin:0;}
+.card-body{padding:18px 22px 24px;}
+
+.badge{font-family:var(--font-mono); font-size:.66rem; font-weight:600; padding:5px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;}
+.badge::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor;}
+.badge-success{background:rgba(52,211,153,.16); color:var(--success);}
+.badge-danger{background:rgba(251,113,133,.16); color:var(--danger);}
+
+/* ---- Liquid meter (signature) ---- */
+.meter-wrap{display:flex; align-items:center; gap:22px; padding-top:8px;}
+.meter{position:relative; width:156px; height:156px; flex:none;}
+.meter svg{width:100%; height:100%; transform:rotate(-90deg);}
+.meter-track{fill:none; stroke:rgba(255,255,255,.08); stroke-width:14;}
+.meter-fill{
+  fill:none; stroke:url(#auroraGrad); stroke-width:14; stroke-linecap:round;
+  stroke-dasharray:427.3; stroke-dashoffset:427.3;
+  transition:stroke-dashoffset 1.2s var(--ease);
+  filter:drop-shadow(0 0 14px rgba(139,92,246,.55));
+}
+.meter-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+.meter-val{font-family:var(--font-display); font-size:1.65rem; font-weight:700; line-height:1;}
+.meter-unit{font-size:.72rem; color:var(--text-secondary); margin-top:3px;}
+.meter-label{font-size:.64rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.08em; margin-top:5px;}
+
+.meter-meta{display:flex; flex-direction:column; gap:11px; flex:1; min-width:0;}
+.meta-row{display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
+.meta-row .k{font-size:.78rem; color:var(--text-secondary);}
+.meta-row .v{font-family:var(--font-mono); font-size:.85rem; font-weight:600;}
+.meta-divider{height:1px; background:var(--border);}
+
+.tile-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px;}
+.tile{background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--radius-md); padding:13px 15px;}
+.tile .k{font-size:.68rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+.tile .v{font-family:var(--font-mono); font-size:1.15rem; font-weight:600; margin-top:4px;}
+
+.accordion-item{background:var(--surface); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden;}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-family:var(--font-body); font-size:.85rem; font-weight:600; color:var(--text); padding:15px 18px;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--text-faint); font-size:.7rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease); padding:0 18px;}
+.accordion-item.active .accordion-content{max-height:320px; padding-bottom:14px;}
+.stat-row{display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--border); font-size:.82rem;}
+.stat-row:first-child{border-top:none;}
+.stat-row span{color:var(--text-secondary);}
+.stat-row b{font-family:var(--font-mono); font-weight:600;}
+
+.section-title{font-family:var(--font-display); font-size:.9rem; font-weight:600; margin:26px 2px 12px; display:flex; align-items:center; gap:8px;}
+.section-title .count{font-family:var(--font-mono); font-size:.66rem; color:var(--text-faint); border:1px solid var(--border); border-radius:999px; padding:2px 8px;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); backdrop-filter:blur(18px); border:1px solid var(--border); border-radius:var(--radius-md); padding:13px 15px;}
+.config-id{display:flex; align-items:center; gap:11px; min-width:0;}
+.proto-chip{flex:none; width:36px; height:36px; border-radius:12px; background:linear-gradient(140deg, var(--violet), var(--pink)); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.6rem; font-weight:700; color:#1B1638;}
+.config-name{font-size:.85rem; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-body); font-size:.82rem; font-weight:600; padding:10px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer;}
+.btn:active{transform:scale(.97);}
+.btn-small{padding:8px 12px; font-size:.75rem;}
+.btn-primary{background:linear-gradient(140deg, var(--violet), var(--pink)); border-color:transparent; color:#1B1638;}
+
+.footer{text-align:center; margin-top:30px; font-size:.72rem; color:var(--text-faint);}
+.footer a{color:inherit; text-decoration:none; border-bottom:1px dotted var(--text-faint);}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:rgba(27,22,56,.85); backdrop-filter:blur(20px); border:1px solid var(--border); padding:10px 18px; border-radius:999px; box-shadow:0 20px 40px -18px rgba(0,0,0,.6); cursor:pointer; font-size:.82rem; font-weight:600; z-index:40;}
+.dock .dot{width:7px; height:7px; border-radius:50%; background:var(--pink); box-shadow:0 0 0 4px rgba(244,114,182,.22);}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(6,4,18,.65); backdrop-filter:blur(4px); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:520px; padding:22px; border-radius:26px 26px 0 0; transform:translateY(16px); transition:transform .3s var(--ease); background:var(--surface-solid); border:1px solid var(--border);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:560px){ .modal-overlay{align-items:center;} .modal-content{border-radius:var(--radius-lg);} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--text); color:var(--surface-solid); font-size:.8rem; font-weight:600; padding:10px 18px; border-radius:999px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:2px solid var(--pink); outline-offset:2px;}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+
+<div id="raw-data" style="display:none;"
+  data-up="{{ .uploadByte }}"
+  data-down="{{ .downloadByte }}"
+  data-total="{{ .totalByte }}"
+  data-expire="{{ .expire }}"></div>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+
+  <header class="header">
+    <div class="id-block">
+      <div class="avatar" id="avatar-initial">•</div>
+      <div style="min-width:0;">
+        <h1>{{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}</h1>
+        <p class="eyebrow">Subscription</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="btn-icon" aria-label="Refresh look">✨</button>
+  </header>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Remaining Data</h2>
+      <span class="badge {{ if .enabled }}badge-success{{ else }}badge-danger{{ end }}">
+        {{ if .enabled }}Active{{ else }}Disabled{{ end }}
+      </span>
+    </div>
+    <div class="card-body">
+      <div class="meter-wrap">
+        <div class="meter">
+          <svg viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="55%" stop-color="#F472B6"/>
+                <stop offset="100%" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+            <circle class="meter-track" cx="80" cy="80" r="68"></circle>
+            <circle id="meter-fill" class="meter-fill" cx="80" cy="80" r="68"></circle>
+          </svg>
+          <div class="meter-center">
+            <span id="hero-rem-val" class="meter-val">-</span>
+            <span id="hero-rem-unit" class="meter-unit"></span>
+            <span class="meter-label">Left</span>
+          </div>
+        </div>
+        <div class="meter-meta">
+          <div class="meta-row"><span class="k">Total used</span><span class="v">{{ .used }}</span></div>
+          <div class="meta-divider"></div>
+          <div class="meta-row"><span class="k">Days left</span><span class="v" id="days-left">-</span></div>
+          <div class="meta-divider"></div>
+          <div class="meta-row"><span class="k">Quota</span><span class="v">{{ .total }}</span></div>
+        </div>
+      </div>
+
+      <div class="tile-grid">
+        <div class="tile"><div class="k">Uploaded</div><div class="v">{{ .upload }}</div></div>
+        <div class="tile"><div class="k">Downloaded</div><div class="v">{{ .download }}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="accordion" style="margin-top:14px;">
+    <div class="accordion-item" id="advanced-accordion">
+      <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+        Advanced information <span class="accordion-icon">▾</span>
+      </button>
+      <div class="accordion-content">
+        <div class="stat-row"><span>Status</span><b>{{ if .enabled }}Active{{ else }}Disabled{{ end }}</b></div>
+        <div class="stat-row"><span>Max allowed</span><b>{{ .total }}</b></div>
+        <div class="stat-row"><span>Total uploaded</span><b>{{ .upload }}</b></div>
+        <div class="stat-row"><span>Total downloaded</span><b>{{ .download }}</b></div>
+        <div class="stat-row"><span>Expiration date</span><b id="adv-expiry">{{ .expire }}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Configurations <span class="count" id="config-count">0</span></div>
+    <div id="raw-links-container" style="display:none;">
+      {{ range .links }}
+      <div class="raw-link">{{ . }}</div>
+      {{ end }}
+    </div>
+    <div id="configs-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </section>
+
+  <footer class="footer" style="padding-bottom:80px;">
+    <p>{{ .subTitle }} &bull; <a href="https://github.com/MrV2R/MiTemplateSub-XUI" target="_blank">Powered by MiTemplateSub-XUI</a></p>
+  </footer>
+
+</main>
+
+<div class="dock" onclick="document.getElementById('action-modal').classList.add('open')">
+  <span class="dot"></span><span>Quick actions</span>
+</div>
+
+<div class="modal-overlay" id="action-modal">
+  <div class="modal-content card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="font-family:var(--font-display); font-size:1.05rem; margin:0;">Quick actions</h2>
+      <button class="btn-icon" onclick="document.getElementById('action-modal').classList.remove('open')">✕</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="copyToClipboard('{{ .subUrl }}', 'Subscription link copied')">Copy subscription link</button>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%; margin-bottom:10px;" href="v2rayng://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to V2RayNG / v2rayN</a>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%;" href="v2ray://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to Shadowrocket / iOS</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-content card" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <h3 id="qr-title" style="font-family:var(--font-mono); font-size:.85rem; word-break:break-all; margin:0 0 16px;"></h3>
+    <div style="background:#fff; padding:16px; border-radius:14px;"><canvas id="qr-canvas"></canvas></div>
+    <button class="btn" style="width:100%; margin-top:20px;" onclick="document.getElementById('qr-modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+const METER_CIRCUMFERENCE = 2 * Math.PI * 68;
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderConfigs();
+  initTrafficStats();
+  initDaysStats();
+  initAvatar();
+});
+
+function initAvatar() {
+  const h1 = document.querySelector('.header h1');
+  const avatar = document.getElementById('avatar-initial');
+  if (!h1 || !avatar) return;
+  const t = h1.innerText.trim();
+  avatar.innerText = t ? t.charAt(0).toUpperCase() : '•';
+}
+
+function initTrafficStats() {
+  const rawData = document.getElementById('raw-data');
+  if (!rawData) return;
+  const upBytes = parseInt(rawData.getAttribute('data-up') || '0', 10);
+  const downBytes = parseInt(rawData.getAttribute('data-down') || '0', 10);
+  const totalBytes = parseInt(rawData.getAttribute('data-total') || '0', 10);
+  const usedBytes = upBytes + downBytes;
+
+  const heroValEl = document.getElementById('hero-rem-val');
+  const heroUnitEl = document.getElementById('hero-rem-unit');
+  const fill = document.getElementById('meter-fill');
+
+  if (totalBytes === 0) {
+    if (heroValEl) heroValEl.innerText = '∞';
+    if (heroUnitEl) heroUnitEl.innerText = 'Unlimited';
+    if (fill) { fill.style.strokeDasharray = METER_CIRCUMFERENCE; fill.style.strokeDashoffset = 0; }
+    return;
+  }
+
+  const remBytes = Math.max(0, totalBytes - usedBytes);
+  const parts = formatBytes(remBytes).split(' ');
+  if (heroValEl) heroValEl.innerText = parts[0];
+  if (heroUnitEl) heroUnitEl.innerText = parts[1] || '';
+
+  let percentage = (usedBytes / totalBytes) * 100;
+  if (percentage > 100) percentage = 100;
+  if (percentage < 0) percentage = 0;
+
+  if (fill) {
+    const offset = METER_CIRCUMFERENCE * (percentage / 100);
+    fill.style.strokeDasharray = METER_CIRCUMFERENCE;
+    setTimeout(() => { fill.style.strokeDashoffset = offset; }, 250);
+  }
+}
+
+function formatBytes(bytes) {
+  if (bytes === 0) return '0.00 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function initDaysStats() {
+  const rawData = document.getElementById('raw-data');
+  const daysLeftEl = document.getElementById('days-left');
+  const advExpiryEl = document.getElementById('adv-expiry');
+  if (!rawData) return;
+  const expireSeconds = parseInt(rawData.getAttribute('data-expire') || '0', 10);
+
+  if (expireSeconds === 0) {
+    if (daysLeftEl) daysLeftEl.innerText = '∞';
+    if (advExpiryEl) advExpiryEl.innerText = 'Unlimited';
+    return;
+  }
+  const expiryDate = new Date(expireSeconds * 1000);
+  const diffDays = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+  if (daysLeftEl) {
+    if (diffDays < 0) { daysLeftEl.innerText = '0'; daysLeftEl.style.color = 'var(--danger)'; }
+    else daysLeftEl.innerText = diffDays;
+  }
+  if (advExpiryEl) advExpiryEl.innerText = expiryDate.toLocaleDateString();
+}
+
+function copyToClipboard(text, msg) {
+  if (!text) return;
+  const showToast = () => {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.innerText = msg || 'Copied';
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+  } else fallbackCopy(text, showToast);
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.setAttribute('readonly', '');
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); callback(); } catch (e) { console.error(e); }
+  document.body.removeChild(ta);
+}
+
+function showQR(link, name) {
+  const modal = document.getElementById('qr-modal');
+  const title = document.getElementById('qr-title');
+  const canvas = document.getElementById('qr-canvas');
+  if (!modal || !title || !canvas) return;
+  title.innerText = name;
+  new QRious({ element: canvas, value: link, size: 200, background: 'white', foreground: '#1B1638' });
+  modal.classList.add('open');
+}
+
+const PROTO_LABEL = { vless: 'VL', vmess: 'VM', trojan: 'TR', ss: 'SS', shadowsocks: 'SS', socks: 'SK' };
+
+function renderConfigs() {
+  const container = document.getElementById('configs-container');
+  const rawLinksContainer = document.getElementById('raw-links-container');
+  const countEl = document.getElementById('config-count');
+  if (!container || !rawLinksContainer) return;
+
+  const rawLinkEls = rawLinksContainer.querySelectorAll('.raw-link');
+  const rawLinks = [];
+  for (let i = 0; i < rawLinkEls.length; i++) {
+    const t = rawLinkEls[i].innerText.trim();
+    if (t.length > 0) rawLinks.push(t);
+  }
+  if (countEl) countEl.innerText = rawLinks.length;
+
+  if (rawLinks.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-faint); font-size:.85rem;">No configs available</div>';
+    return;
+  }
+
+  let html = '';
+  for (let j = 0; j < rawLinks.length; j++) {
+    const link = rawLinks[j];
+    let name = 'Config ' + (j + 1);
+    let protocol = 'vpn';
+    try {
+      const hashIndex = link.indexOf('#');
+      if (hashIndex !== -1) name = decodeURIComponent(link.substring(hashIndex + 1));
+      const protoIndex = link.indexOf('://');
+      if (protoIndex !== -1) protocol = link.substring(0, protoIndex).toLowerCase();
+    } catch (e) {}
+
+    const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const safeLink = link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const chip = PROTO_LABEL[protocol] || protocol.slice(0, 2).toUpperCase();
+
+    html += '<div class="config-card">';
+    html += '  <div class="config-id">';
+    html += '    <div class="proto-chip">' + chip + '</div>';
+    html += '    <div class="config-name">' + safeName + '</div>';
+    html += '  </div>';
+    html += '  <div class="config-actions">';
+    html += '    <button class="btn btn-small" onclick="copyToClipboard(\'' + safeLink + '\', \'Config copied\')">Copy</button>';
+    html += '    <button class="btn btn-small btn-primary" onclick="showQR(\'' + safeLink + '\', \'' + safeName + '\')">QR</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+document.addEventListener('click', (e) => {
+  ['action-modal', 'qr-modal'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && e.target === el) el.classList.remove('open');
+  });
+});
+
+(function () {
+  const isFa = (navigator.language || '').toLowerCase().startsWith('fa');
+  if (!isFa) return;
+  const dict = {
+    'Subscription': 'اشتراک', 'Remaining Data': 'ترافیک باقی‌مانده', 'Active': 'فعال', 'Disabled': 'غیرفعال',
+    'Total used': 'کل مصرف', 'Days left': 'روز باقی‌مانده', 'Quota': 'حجم کل', 'Uploaded': 'آپلود', 'Downloaded': 'دانلود',
+    'Advanced information': 'اطلاعات پیشرفته', 'Status': 'وضعیت', 'Max allowed': 'حجم مجاز',
+    'Total uploaded': 'کل آپلود', 'Total downloaded': 'کل دانلود', 'Expiration date': 'تاریخ انقضا',
+    'Configurations': 'کانفیگ‌ها', 'Quick actions': 'عملیات سریع', 'Copy subscription link': 'کپی لینک اشتراک',
+    'Import to V2RayNG / v2rayN': 'افزودن به V2RayNG / v2rayN', 'Import to Shadowrocket / iOS': 'افزودن به Shadowrocket / iOS',
+    'Close': 'بستن', 'No configs available': 'کانفیگی موجود نیست', 'Copy': 'کپی', 'QR': 'کیو‌آر', 'Unlimited': 'نامحدود'
+  };
+  function applyLang() {
+    document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentNode;
+      if (!parent || parent.id === 'raw-links-container' || parent.classList.contains('raw-link')) continue;
+      const text = node.nodeValue.trim();
+      if (dict[text]) node.nodeValue = node.nodeValue.replace(text, dict[text]);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', applyLang);
+})();
+
+</script>
+</body>
+</html>

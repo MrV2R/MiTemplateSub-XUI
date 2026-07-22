@@ -1,0 +1,12 @@
+{
+  "id": "theme.aurora",
+  "type": "theme",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Soft gradient-mesh glassmorphism theme with a glowing liquid traffic meter and drifting aurora light.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["dark-mode", "responsive", "clipboard", "qr-code", "rtl-fa", "animations"]
+}

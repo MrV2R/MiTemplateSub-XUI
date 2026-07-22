@@ -1,0 +1,56 @@
+{
+  "version": "1.2.0",
+  "packages": [
+    {
+      "id": "mi-signal",
+      "name": "Signal",
+      "description": "Network-operations-console styled theme: animated traffic gauge, mono data readouts, dark/light ops modes, RTL Persian interface.",
+      "type": "theme",
+      "latest": "1.0.1",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/mi-signal.zip"
+        },
+        "1.0.1": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/mi-signal.zip"
+        }
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "description": "Soft gradient-mesh glassmorphism theme with a glowing liquid traffic meter and drifting aurora light.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/aurora.zip"
+        }
+      }
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "description": "Quiet luxury, private-ledger styled theme: serif balance figure, brass fill-line, real statement of usage figures.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/obsidian.zip"
+        }
+      }
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "description": "Neon radar-styled theme with a heartbeat sweep ring, terminal-styled config rows, protocol-colored edges.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/pulse.zip"
+        }
+      }
+    }
+  ]
+}

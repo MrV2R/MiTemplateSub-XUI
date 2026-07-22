@@ -1,0 +1,12 @@
+{
+  "id": "theme.obsidian",
+  "type": "theme",
+  "name": "Obsidian",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Quiet luxury, private-ledger styled theme: serif balance figure, brass fill-line, and a real statement of usage figures.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}
