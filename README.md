@@ -63,7 +63,7 @@ Neon radar theme: heartbeat sweep ring tracking your traffic, terminal-styled co
 ## 💖 Donation (حمایت مالی)
 اگر این پروژه براتون مفید بوده، می‌تونید از طریق زیر حمایت کنید:
 
-* **USDT (BEP20):** `YOUR_USDT_BEP20_ADDRESS_HERE`
+* **USDT (BEP20):** `0x9e947bc092981ceb6d059c3b24bfab95d5de8f89`
 
 ---
 Telegram: [@MilooliM](https://t.me/MilooliM)
