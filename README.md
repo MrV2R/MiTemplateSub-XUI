@@ -19,7 +19,9 @@ bash <(curl -Ls https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/t
 *(پس از اجرا، دستور `neotemplate` را بزنید تا منوی مدیریت قالب‌ها باز شود.)*
 
 پیش از اجرای دستور نصب ، حتماً دستور زیر را در ترمینال سرور خود اجرا کنید تا ابزارهای ضروری برای استخراج فایل‌ها و پردازش تنظیمات نصب شوند :
-```apt update && apt install -y unzip jq```
+```bash
+apt update && apt install -y unzip jq
+```
 
 ### مرحله مهم: تنظیم قالب در پنل
 پس از نصب و فعال‌سازی هر قالب، یک مسیر (آدرس فایل) به شما داده می‌شود، مثلاً:
