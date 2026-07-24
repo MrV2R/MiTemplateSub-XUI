@@ -1,0 +1,109 @@
+/* =====================================================================
+   Bio-Hacker — acid-green genetic-lab theme
+   Signature: a DNA double-helix rendered in SVG twisting slowly beside
+   the hero readout, petri-dish style circular data ring, acid-green on
+   carbon-black, hazard/lab-label typography accents.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Vazirmatn:wght@500;600;700&display=swap');
+
+:root{
+  --font-display:'Space Mono','Vazirmatn',monospace;
+  --font-mono:'Space Mono','Vazirmatn',monospace;
+  --radius:10px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg:#0A0C09;
+  --surface:#12150F;
+  --border:#2B3320;
+  --text:#DCEFC6;
+  --text-secondary:#8FA378;
+  --text-faint:#4C5A3D;
+
+  --acid:#B4FF3D;
+  --acid-dim:#5E7A28;
+  --success:#B4FF3D;
+  --danger:#FF5C4D;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-display); -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--acid); color:#0A0C09;}
+
+.container{max-width:560px; margin:0 auto; padding:24px 16px 40px;}
+
+.header{display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px dashed var(--border); margin-bottom:18px;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-size:1rem; font-weight:700; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.header h1::before{content:'SPECIMEN// '; color:var(--text-faint); font-size:.7em;}
+.eyebrow{font-size:.66rem; color:var(--text-faint); letter-spacing:.06em; margin:4px 0 0;}
+.badge{font-size:.64rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:5px 11px; border:1px solid currentColor;}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+
+/* ---- DNA helix hero (signature) ---- */
+.lab-card{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 20px; display:flex; gap:18px; align-items:center;}
+.helix-wrap{flex:none; width:56px; height:120px; position:relative;}
+.helix-svg{width:100%; height:100%;}
+.helix-strand{fill:none; stroke:var(--acid-dim); stroke-width:1.5;}
+.helix-strand.hot{stroke:var(--acid); filter:drop-shadow(0 0 3px rgba(180,255,61,.5)); animation:helix-pulse 2.2s ease-in-out infinite;}
+@keyframes helix-pulse{ 0%,100%{opacity:.7;} 50%{opacity:1;} }
+.helix-rung{stroke:var(--border); stroke-width:1;}
+
+.lab-meta{flex:1; min-width:0;}
+.lab-label{font-size:.66rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.1em; margin-bottom:8px;}
+.lab-figure{font-size:2.1rem; font-weight:700; line-height:1; color:var(--acid);}
+.lab-unit{font-size:.8rem; color:var(--text-secondary); margin-left:4px;}
+
+.lab-track{height:6px; background:#0A0C09; border-radius:3px; margin-top:14px; position:relative; overflow:hidden; border:1px solid var(--border);}
+.lab-fill{position:absolute; top:0; left:0; height:100%; width:0%; border-radius:3px; background:var(--acid); box-shadow:0 0 8px rgba(180,255,61,.5); transition:width 1.1s var(--ease);}
+
+.readout{border-top:1px dashed var(--border); margin-top:16px;}
+.readout-row{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px dashed var(--border); font-size:.76rem;}
+.readout-row .k{color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em;}
+.readout-row .v{font-weight:700; color:var(--text);}
+
+.accordion-item{margin-top:16px; background:var(--surface); border:1px solid var(--border);}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary); padding:11px 14px;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--acid); font-size:.66rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding:0 14px 12px;}
+.stat-row{display:flex; justify-content:space-between; padding:7px 0; font-size:.72rem; border-bottom:1px dashed rgba(255,255,255,.05);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row span{color:var(--text-faint); text-transform:uppercase;}
+.stat-row b{font-weight:700;}
+
+.section-title{font-size:.86rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin:24px 0 12px; display:flex; align-items:baseline; gap:8px;}
+.section-title .count{font-size:.62rem; color:var(--text-faint); font-weight:400;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); margin-bottom:8px;}
+.config-id{display:flex; align-items:center; gap:10px; min-width:0;}
+.proto-chip{flex:none; width:26px; height:26px; background:rgba(180,255,61,.08); border:1px solid var(--acid-dim); display:flex; align-items:center; justify-content:center; font-size:.56rem; font-weight:700; color:var(--acid);}
+.config-name{font-size:.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-mono); font-size:.68rem; font-weight:700; text-transform:uppercase; padding:8px 12px; border-radius:0; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--acid); color:var(--acid);}
+.btn-small{padding:6px 10px; font-size:.64rem;}
+.btn-primary{background:var(--acid); border-color:var(--acid); color:#0A0C09;}
+.btn-primary:hover{color:#0A0C09;}
+
+.footer{text-align:center; margin-top:32px; font-size:.62rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.03em;}
+.footer a{color:var(--acid); text-decoration:none;}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:var(--acid); color:#0A0C09; padding:12px 22px; cursor:pointer; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; box-shadow:0 10px 26px rgba(180,255,61,.25); z-index:40;}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(3,4,2,.8); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:22px 18px; background:#12150F; border:1px solid var(--border); transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--acid); color:#0A0C09; font-size:.74rem; font-weight:700; text-transform:uppercase; padding:9px 16px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (max-width:400px){ .lab-card{flex-direction:column;} .helix-wrap{width:100%; height:60px;} }
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:1px solid var(--acid); outline-offset:2px;}

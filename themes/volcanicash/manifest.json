@@ -1,0 +1,12 @@
+{
+  "id": "theme.volcanicash",
+  "type": "theme",
+  "name": "Volcanic Ash",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Charcoal ash-grey theme: drifting ash-particle canvas, thin glowing red crack-veins running through the hero card.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

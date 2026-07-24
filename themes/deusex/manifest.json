@@ -1,0 +1,12 @@
+{
+  "id": "theme.deusex",
+  "type": "theme",
+  "name": "Deus Ex",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Carbon-black industrial augmented-HUD theme: hazard-stripe accent bar, gold HUD corner brackets, carbon-weave cards.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

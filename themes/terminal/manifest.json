@@ -1,0 +1,12 @@
+{
+  "id": "theme.terminal",
+  "type": "theme",
+  "name": "Terminal",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Retro CRT hacker-console theme: phosphor-green monospace, scanline overlay, ASCII boot-bar meter.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

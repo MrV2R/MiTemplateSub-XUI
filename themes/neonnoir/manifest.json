@@ -1,0 +1,12 @@
+{
+  "id": "theme.neonnoir",
+  "type": "theme",
+  "name": "Neon Noir",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Rain-slicked detective noir theme: deep purple/magenta glow, venetian-blind light stripes, cinematic italic display type.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

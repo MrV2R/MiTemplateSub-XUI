@@ -1,0 +1,12 @@
+{
+  "id": "theme.chrome",
+  "type": "theme",
+  "name": "Chrome",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Liquid metal theme: brushed-steel panels with a mercury specular sweep, polished chrome progress rail, silver-blue gradients.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

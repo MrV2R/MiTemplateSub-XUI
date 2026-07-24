@@ -1,0 +1,12 @@
+{
+  "id": "theme.origami",
+  "type": "theme",
+  "name": "Origami",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Warm paper-fold theme: cream card with a folded corner, dashed fold-lines, terracotta ink accents.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

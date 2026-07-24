@@ -1,0 +1,12 @@
+{
+  "id": "theme.aicore",
+  "type": "theme",
+  "name": "A.I. Core",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Deep electric-blue AI theme: a pulsing core orb with an animated ECG-style heartbeat waveform ring.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

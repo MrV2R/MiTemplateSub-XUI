@@ -1,0 +1,12 @@
+{
+  "id": "theme.biohacker",
+  "type": "theme",
+  "name": "Bio-Hacker",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Acid-green genetic-lab theme: an SVG DNA double-helix beside the readout, petri-dish accents, carbon-black lab console.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

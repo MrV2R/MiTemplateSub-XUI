@@ -1,0 +1,12 @@
+{
+  "id": "theme.minimallight",
+  "type": "theme",
+  "name": "Minimal Light",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Pure white, ultra-clean theme: no cards, generous whitespace, a single thin-line progress rule, confident large type.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

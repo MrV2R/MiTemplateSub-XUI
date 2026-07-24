@@ -1,0 +1,12 @@
+{
+  "id": "theme.ghostprotocol",
+  "type": "theme",
+  "name": "Ghost Protocol",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Matte holographic spy-thriller theme: slow scan-line sweep, HUD corner brackets, cold cyan holo accents.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

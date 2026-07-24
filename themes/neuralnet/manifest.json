@@ -1,0 +1,12 @@
+{
+  "id": "theme.neuralnet",
+  "type": "theme",
+  "name": "Neural Net",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Interconnected neural-node network theme: an SVG node/edge grid with light pulses travelling along the connections.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

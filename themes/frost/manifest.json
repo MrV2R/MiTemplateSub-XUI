@@ -1,0 +1,12 @@
+{
+  "id": "theme.frost",
+  "type": "theme",
+  "name": "Frost",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Icy glacial theme: hexagonal ice-crystal ring, frozen glass-blue backdrop, faceted frosted cards.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

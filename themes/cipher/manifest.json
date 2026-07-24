@@ -1,0 +1,12 @@
+{
+  "id": "theme.cipher",
+  "type": "theme",
+  "name": "Cipher",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Matrix digital-rain cyberpunk theme: live falling-code canvas, neon cyan/magenta duotone, segmented hex meter.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

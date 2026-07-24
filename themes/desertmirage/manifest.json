@@ -1,0 +1,12 @@
+{
+  "id": "theme.desertmirage",
+  "type": "theme",
+  "name": "Desert Mirage",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Warm sandy desert theme: golden dune-line progress track, terracotta accents, sun-baked calm palette.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

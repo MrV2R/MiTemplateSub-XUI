@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTemplateSub-XUI &middot; Terminal</title>
+<style>
+/* =====================================================================
+   Terminal — retro CRT / hacker console theme
+   Signature: phosphor-green monospace on near-black, scanline overlay,
+   ASCII box-drawing borders, and a bracketed character-bar meter that
+   fills like a boot-sequence progress bar.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+  --font-mono:'JetBrains Mono','Vazirmatn',monospace;
+  --radius:2px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg:#050806;
+  --surface:#0A100C;
+  --border:#1E3A26;
+  --hair:#16281B;
+  --text:#B7FFC7;
+  --text-secondary:#5FAE72;
+  --text-faint:#3A6647;
+
+  --phosphor:#39FF6A;
+  --amber:#FFB000;
+  --danger:#FF4C4C;
+  --success:#39FF6A;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-mono); -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:100;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0px, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode:multiply;
+}
+body::after{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:99;
+  background:radial-gradient(ellipse at center, rgba(57,255,106,.05), rgba(0,0,0,.35) 100%);
+}
+::selection{background:var(--phosphor); color:#03130A;}
+
+.container{max-width:560px; margin:0 auto; padding:22px 16px 40px;}
+
+.crt-frame{border:1px solid var(--border); padding:16px 16px 4px;}
+.ascii-rule{color:var(--text-faint); font-size:.7rem; letter-spacing:0; overflow:hidden; white-space:nowrap; margin:10px 0;}
+
+.header{display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px dashed var(--border); margin-bottom:16px;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-size:1rem; font-weight:700; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.header h1::before{content:'root@sub:~$ '; color:var(--text-faint);}
+.eyebrow{font-size:.68rem; color:var(--text-faint); margin:4px 0 0; letter-spacing:.04em;}
+.badge{font-size:.66rem; font-weight:700; letter-spacing:.04em; padding:4px 10px; border:1px solid currentColor;}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+.badge::before{content:'[ ';}
+.badge::after{content:' ]';}
+
+/* ---- Boot-meter (signature) ---- */
+.meter-block{padding:6px 0 18px;}
+.meter-label{font-size:.68rem; color:var(--text-faint); letter-spacing:.04em; margin-bottom:6px;}
+.meter-label::before{content:'> ';}
+.meter-value{font-size:1.9rem; font-weight:700; letter-spacing:0;}
+.meter-value .unit{font-size:.9rem; color:var(--text-secondary); margin-left:6px;}
+.ascii-bar{font-size:.92rem; letter-spacing:0; margin-top:10px; white-space:pre; overflow-x:auto; color:var(--phosphor); text-shadow:0 0 6px rgba(57,255,106,.5);}
+.ascii-bar .empty{color:var(--hair);}
+.meter-sub{display:flex; justify-content:space-between; margin-top:6px; font-size:.66rem; color:var(--text-faint);}
+
+.log{border-top:1px solid var(--hair); margin-top:6px;}
+.log-row{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--hair); font-size:.78rem;}
+.log-row .k{color:var(--text-faint);}
+.log-row .k::before{content:'$ ';}
+.log-row .v{font-weight:600; color:var(--text);}
+
+.accordion-item{margin-top:16px;}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; border-top:1px dashed var(--border); border-bottom:1px dashed var(--border); cursor:pointer; font-family:var(--font-mono); font-size:.74rem; color:var(--text-secondary); padding:10px 2px;}
+.accordion-header::before{content:'[+] ';}
+.accordion-icon{color:var(--text-faint); font-size:.66rem;}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding-top:4px;}
+.stat-row{display:flex; justify-content:space-between; padding:7px 2px; font-size:.76rem;}
+.stat-row span{color:var(--text-faint);}
+.stat-row span::before{content:'-- ';}
+.stat-row b{font-weight:700;}
+
+.section-title{font-size:.86rem; font-weight:700; margin:26px 0 10px; letter-spacing:.03em; display:flex; align-items:baseline; gap:8px; color:var(--amber);}
+.section-title::before{content:'#### ';}
+.section-title .count{font-size:.66rem; color:var(--text-faint); font-weight:400;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 2px; border-bottom:1px solid var(--hair);}
+.config-card:first-child{border-top:1px solid var(--hair);}
+.config-id{display:flex; align-items:center; gap:10px; min-width:0;}
+.proto-chip{flex:none; width:auto; padding:3px 6px; border:1px solid var(--border); font-size:.62rem; font-weight:700; color:var(--phosphor);}
+.config-name{font-size:.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-mono); font-size:.72rem; font-weight:600; padding:7px 12px; border-radius:0; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--phosphor); color:var(--phosphor);}
+.btn-small{padding:6px 10px; font-size:.68rem;}
+.btn-primary{background:var(--phosphor); border-color:var(--phosphor); color:#03130A; font-weight:700;}
+.btn-primary:hover{color:#03130A;}
+
+.footer{text-align:center; margin-top:32px; font-size:.66rem; color:var(--text-faint);}
+.footer a{color:var(--text-secondary); text-decoration:none; border-bottom:1px dotted var(--text-faint);}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--phosphor); padding:10px 18px; cursor:pointer; font-size:.72rem; font-weight:700; letter-spacing:.03em; color:var(--phosphor); z-index:40;}
+.dock::before{content:'>_ ';}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(0,4,1,.78); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:20px 18px; background:var(--surface); border:1px solid var(--border); transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--phosphor); color:#03130A; font-size:.72rem; font-weight:700; padding:8px 16px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:1px solid var(--phosphor); outline-offset:2px;}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+
+<div id="raw-data" style="display:none;"
+  data-up="{{ .uploadByte }}"
+  data-down="{{ .downloadByte }}"
+  data-total="{{ .totalByte }}"
+  data-expire="{{ .expire }}"></div>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+<div class="crt-frame">
+
+  <header class="header">
+    <div class="id-block">
+      <h1>{{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}</h1>
+      <p class="eyebrow">// system status</p>
+    </div>
+    <span class="badge {{ if .enabled }}badge-success{{ else }}badge-danger{{ end }}">
+      {{ if .enabled }}Active{{ else }}Disabled{{ end }}
+    </span>
+  </header>
+
+  <section class="meter-block">
+    <div class="meter-label">quota remaining</div>
+    <div class="meter-value"><span id="meter-val">-</span><span id="meter-unit" class="unit"></span></div>
+    <div id="ascii-bar" class="ascii-bar">[------------------------]</div>
+    <div class="meter-sub"><span id="meter-pct">0%</span><span>total: {{ .total }}</span></div>
+
+    <div class="log">
+      <div class="log-row"><span class="k">used</span><span class="v">{{ .used }}</span></div>
+      <div class="log-row"><span class="k">days_left</span><span class="v" id="days-left">-</span></div>
+      <div class="log-row"><span class="k">upload</span><span class="v">{{ .upload }}</span></div>
+      <div class="log-row"><span class="k">download</span><span class="v">{{ .download }}</span></div>
+    </div>
+  </section>
+
+  <section class="accordion">
+    <div class="accordion-item" id="advanced-accordion">
+      <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+        verbose log <span class="accordion-icon">v</span>
+      </button>
+      <div class="accordion-content">
+        <div class="stat-row"><span>status</span><b>{{ if .enabled }}Active{{ else }}Disabled{{ end }}</b></div>
+        <div class="stat-row"><span>max_allowed</span><b>{{ .total }}</b></div>
+        <div class="stat-row"><span>total_uploaded</span><b>{{ .upload }}</b></div>
+        <div class="stat-row"><span>total_downloaded</span><b>{{ .download }}</b></div>
+        <div class="stat-row"><span>expiration_date</span><b id="adv-expiry">{{ .expire }}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">configurations <span class="count" id="config-count">0</span></div>
+    <div id="raw-links-container" style="display:none;">
+      {{ range .links }}
+      <div class="raw-link">{{ . }}</div>
+      {{ end }}
+    </div>
+    <div id="configs-container"></div>
+  </section>
+
+  <div class="ascii-rule">----------------------------------------------------------</div>
+  <footer class="footer" style="padding-bottom:80px;">
+    <p>{{ .subTitle }} &bull; <a href="https://github.com/MrV2R/MiTemplateSub-XUI" target="_blank">Powered by MiTemplateSub-XUI</a></p>
+  </footer>
+
+</div>
+</main>
+
+<div class="dock" onclick="document.getElementById('action-modal').classList.add('open')">quick actions</div>
+
+<div class="modal-overlay" id="action-modal">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="font-size:.9rem; margin:0;">[ quick actions ]</h2>
+      <button class="btn btn-small" onclick="document.getElementById('action-modal').classList.remove('open')">close</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="copyToClipboard('{{ .subUrl }}', 'Subscription link copied')">copy subscription link</button>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%; margin-bottom:10px;" href="v2rayng://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">import to V2RayNG / v2rayN</a>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%;" href="v2ray://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">import to Shadowrocket / iOS</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-content" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <h3 id="qr-title" style="font-size:.76rem; word-break:break-all; margin:0 0 16px;"></h3>
+    <div style="background:#fff; padding:14px;"><canvas id="qr-canvas"></canvas></div>
+    <button class="btn" style="width:100%; margin-top:20px;" onclick="document.getElementById('qr-modal').classList.remove('open')">close</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderConfigs();
+  initTrafficStats();
+  initDaysStats();
+});
+
+const BAR_SLOTS = 24;
+
+function initTrafficStats() {
+  const rawData = document.getElementById('raw-data');
+  if (!rawData) return;
+  const upBytes = parseInt(rawData.getAttribute('data-up') || '0', 10);
+  const downBytes = parseInt(rawData.getAttribute('data-down') || '0', 10);
+  const totalBytes = parseInt(rawData.getAttribute('data-total') || '0', 10);
+  const usedBytes = upBytes + downBytes;
+
+  const valEl = document.getElementById('meter-val');
+  const unitEl = document.getElementById('meter-unit');
+  const barEl = document.getElementById('ascii-bar');
+  const pctEl = document.getElementById('meter-pct');
+
+  if (totalBytes === 0) {
+    if (valEl) valEl.innerText = 'UNLIMITED';
+    if (unitEl) unitEl.innerText = '';
+    if (barEl) barEl.innerHTML = '[' + '#'.repeat(BAR_SLOTS) + ']';
+    if (pctEl) pctEl.innerText = '100%';
+    return;
+  }
+
+  const remBytes = Math.max(0, totalBytes - usedBytes);
+  const parts = formatBytes(remBytes).split(' ');
+  if (valEl) valEl.innerText = parts[0];
+  if (unitEl) unitEl.innerText = parts[1] || '';
+
+  let percentage = (usedBytes / totalBytes) * 100;
+  if (percentage > 100) percentage = 100;
+  if (percentage < 0) percentage = 0;
+
+  if (barEl) {
+    const filled = Math.round((percentage / 100) * BAR_SLOTS);
+    setTimeout(() => {
+      let html = '[' + '#'.repeat(filled) + '<span class="empty">' + '-'.repeat(BAR_SLOTS - filled) + '</span>' + ']';
+      barEl.innerHTML = html;
+      if (percentage > 90) barEl.style.color = 'var(--danger)';
+      else if (percentage > 70) barEl.style.color = 'var(--amber)';
+    }, 200);
+  }
+  if (pctEl) pctEl.innerText = Math.round(percentage) + '%';
+}
+
+function formatBytes(bytes) {
+  if (bytes === 0) return '0.00 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function initDaysStats() {
+  const rawData = document.getElementById('raw-data');
+  const daysLeftEl = document.getElementById('days-left');
+  const advExpiryEl = document.getElementById('adv-expiry');
+  if (!rawData) return;
+  const expireSeconds = parseInt(rawData.getAttribute('data-expire') || '0', 10);
+
+  if (expireSeconds === 0) {
+    if (daysLeftEl) daysLeftEl.innerText = 'INF';
+    if (advExpiryEl) advExpiryEl.innerText = 'Unlimited';
+    return;
+  }
+  const expiryDate = new Date(expireSeconds * 1000);
+  const diffDays = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+  if (daysLeftEl) {
+    if (diffDays < 0) { daysLeftEl.innerText = '0'; daysLeftEl.style.color = 'var(--danger)'; }
+    else daysLeftEl.innerText = diffDays;
+  }
+  if (advExpiryEl) advExpiryEl.innerText = expiryDate.toLocaleDateString();
+}
+
+function copyToClipboard(text, msg) {
+  if (!text) return;
+  const showToast = () => {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.innerText = msg || 'Copied';
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+  } else fallbackCopy(text, showToast);
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.setAttribute('readonly', '');
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); callback(); } catch (e) { console.error(e); }
+  document.body.removeChild(ta);
+}
+
+function showQR(link, name) {
+  const modal = document.getElementById('qr-modal');
+  const title = document.getElementById('qr-title');
+  const canvas = document.getElementById('qr-canvas');
+  if (!modal || !title || !canvas) return;
+  title.innerText = name;
+  new QRious({ element: canvas, value: link, size: 200, background: 'white', foreground: '#03130A' });
+  modal.classList.add('open');
+}
+
+const PROTO_LABEL = { vless: 'VL', vmess: 'VM', trojan: 'TR', ss: 'SS', shadowsocks: 'SS', socks: 'SK' };
+
+function renderConfigs() {
+  const container = document.getElementById('configs-container');
+  const rawLinksContainer = document.getElementById('raw-links-container');
+  const countEl = document.getElementById('config-count');
+  if (!container || !rawLinksContainer) return;
+
+  const rawLinkEls = rawLinksContainer.querySelectorAll('.raw-link');
+  const rawLinks = [];
+  for (let i = 0; i < rawLinkEls.length; i++) {
+    const t = rawLinkEls[i].innerText.trim();
+    if (t.length > 0) rawLinks.push(t);
+  }
+  if (countEl) countEl.innerText = rawLinks.length;
+
+  if (rawLinks.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-faint); font-size:.78rem;">-- no configs available --</div>';
+    return;
+  }
+
+  let html = '';
+  for (let j = 0; j < rawLinks.length; j++) {
+    const link = rawLinks[j];
+    let name = 'config_' + (j + 1);
+    let protocol = 'vpn';
+    try {
+      const hashIndex = link.indexOf('#');
+      if (hashIndex !== -1) name = decodeURIComponent(link.substring(hashIndex + 1));
+      const protoIndex = link.indexOf('://');
+      if (protoIndex !== -1) protocol = link.substring(0, protoIndex).toLowerCase();
+    } catch (e) {}
+
+    const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const safeLink = link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const chip = PROTO_LABEL[protocol] || protocol.slice(0, 2).toUpperCase();
+
+    html += '<div class="config-card">';
+    html += '  <div class="config-id">';
+    html += '    <div class="proto-chip">' + chip + '</div>';
+    html += '    <div class="config-name">' + safeName + '</div>';
+    html += '  </div>';
+    html += '  <div class="config-actions">';
+    html += '    <button class="btn btn-small" onclick="copyToClipboard(\'' + safeLink + '\', \'Config copied\')">copy</button>';
+    html += '    <button class="btn btn-small btn-primary" onclick="showQR(\'' + safeLink + '\', \'' + safeName + '\')">qr</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+document.addEventListener('click', (e) => {
+  ['action-modal', 'qr-modal'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && e.target === el) el.classList.remove('open');
+  });
+});
+
+(function () {
+  const isFa = (navigator.language || '').toLowerCase().startsWith('fa');
+  if (!isFa) return;
+  const dict = {
+    'System status': 'وضعیت سیستم', 'Active': 'فعال', 'Disabled': 'غیرفعال',
+    'Quota remaining': 'حجم باقی‌مانده', 'Days left': 'روز باقی‌مانده', 'Total': 'مجموع', 'Used': 'مصرف‌شده',
+    'Uploaded': 'آپلود', 'Downloaded': 'دانلود', 'Log': 'گزارش', 'Status': 'وضعیت',
+    'Max allowed': 'حجم مجاز', 'Total uploaded': 'کل آپلود', 'Total downloaded': 'کل دانلود',
+    'Expiration date': 'تاریخ انقضا', 'Configurations': 'کانفیگ‌ها', 'Quick actions': 'عملیات سریع',
+    'Copy subscription link': 'کپی لینک اشتراک', 'Import to V2RayNG / v2rayN': 'افزودن به V2RayNG / v2rayN',
+    'Import to Shadowrocket / iOS': 'افزودن به Shadowrocket / iOS', 'Close': 'بستن',
+    'Unlimited': 'نامحدود'
+  };
+  function applyLang() {
+    document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentNode;
+      if (!parent || parent.id === 'raw-links-container' || parent.classList.contains('raw-link')) continue;
+      const text = node.nodeValue.trim();
+      if (dict[text]) node.nodeValue = node.nodeValue.replace(text, dict[text]);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', applyLang);
+})();
+
+</script>
+</body>
+</html>

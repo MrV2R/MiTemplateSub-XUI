@@ -1,0 +1,12 @@
+{
+  "id": "theme.glassmorphismpro",
+  "type": "theme",
+  "name": "Glassmorphism Pro",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Advanced frosted-glass theme: four large colorful light blobs drifting behind heavily blurred glass cards.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

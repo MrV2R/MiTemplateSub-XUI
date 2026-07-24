@@ -1,0 +1,107 @@
+/* =====================================================================
+   Solstice — warm sunset arc-dial theme
+   Signature: a glowing sun-arc dial (SVG stroke-dasharray) sitting in a
+   warm gradient sky (orange to violet), tracking remaining data like a
+   sunset's descent. Flat gradients, no glass/blur — distinct from Aurora.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+  --font-body:'Manrope','Vazirmatn',sans-serif;
+  --font-mono:'IBM Plex Mono','Vazirmatn',monospace;
+  --radius:20px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg-top:#2A1B4D;
+  --bg-bottom:#4A2340;
+  --surface:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.14);
+  --text:#FFF3E9;
+  --text-secondary:#E3B7C8;
+  --text-faint:#9C7C9E;
+
+  --sun-1:#FFB454;
+  --sun-2:#FF6B4A;
+  --sun-3:#C24E9E;
+  --success:#7FDBA6;
+  --warning:#FFB454;
+  --danger:#FF5C6C;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:var(--font-body); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,107,74,.35), transparent 60%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment:fixed;
+}
+::selection{background:var(--sun-2); color:#2A1B4D;}
+
+.container{max-width:560px; margin:0 auto; padding:28px 18px 40px;}
+
+.header{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-size:1.15rem; font-weight:800; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.eyebrow{font-size:.7rem; color:var(--text-faint); font-weight:600; letter-spacing:.05em; margin:4px 0 0;}
+.badge{font-size:.68rem; font-weight:700; letter-spacing:.03em; padding:6px 12px; border-radius:999px; border:1px solid var(--border);}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+
+/* ---- Sun-arc dial hero (signature) ---- */
+.dial-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px 22px; text-align:center;}
+.dial-wrap{position:relative; width:200px; height:120px; margin:0 auto;}
+.dial-wrap svg{overflow:visible;}
+.dial-track{fill:none; stroke:rgba(255,255,255,.12); stroke-width:14; stroke-linecap:round;}
+.dial-bar{fill:none; stroke:url(#sunGradient); stroke-width:14; stroke-linecap:round; stroke-dasharray:100 100; stroke-dashoffset:100; transition:stroke-dashoffset 1.2s var(--ease);}
+.dial-center{position:absolute; left:0; right:0; bottom:6px; text-align:center;}
+.dial-val{font-size:1.9rem; font-weight:800; letter-spacing:-.01em; line-height:1;}
+.dial-unit{font-size:.72rem; color:var(--text-secondary); font-weight:600; display:block; margin-top:4px;}
+.dial-label{font-size:.66rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.1em; margin-top:14px;}
+
+.stat-strip{display:flex; justify-content:space-between; margin-top:20px; padding-top:18px; border-top:1px solid var(--border);}
+.stat-strip .item{text-align:center; flex:1;}
+.stat-strip .item .k{font-size:.62rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+.stat-strip .item .v{font-family:var(--font-mono); font-size:.86rem; font-weight:600; margin-top:5px;}
+
+.accordion-item{margin-top:14px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:4px 16px;}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-family:var(--font-body); font-size:.78rem; font-weight:700; color:var(--text-secondary); padding:12px 0;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--text-faint); font-size:.7rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding-bottom:12px;}
+.stat-row{display:flex; justify-content:space-between; padding:8px 0; font-size:.8rem;}
+.stat-row span{color:var(--text-secondary);}
+.stat-row b{font-family:var(--font-mono); font-weight:700;}
+
+.section-title{font-size:1.02rem; font-weight:800; margin:28px 4px 12px; display:flex; align-items:baseline; gap:8px;}
+.section-title .count{font-family:var(--font-mono); font-size:.66rem; color:var(--text-faint); font-weight:500;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px; background:var(--surface); border:1px solid var(--border); border-radius:14px; margin-bottom:9px;}
+.config-id{display:flex; align-items:center; gap:12px; min-width:0;}
+.proto-chip{flex:none; width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg, var(--sun-1), var(--sun-2)); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.6rem; font-weight:800; color:#2A1B4D;}
+.config-name{font-size:.84rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-body); font-size:.76rem; font-weight:700; padding:9px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.05); color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--sun-1); color:var(--sun-1);}
+.btn-small{padding:7px 11px; font-size:.72rem;}
+.btn-primary{background:linear-gradient(135deg, var(--sun-1), var(--sun-2)); border-color:transparent; color:#2A1B4D;}
+.btn-primary:hover{color:#2A1B4D; opacity:.92;}
+
+.footer{text-align:center; margin-top:34px; font-size:.7rem; color:var(--text-faint);}
+.footer a{color:var(--sun-1); text-decoration:none; font-weight:600;}
+
+.dock{position:fixed; left:50%; bottom:20px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:linear-gradient(135deg, var(--sun-1), var(--sun-3)); color:#2A1B4D; padding:13px 22px; border-radius:999px; cursor:pointer; font-size:.8rem; font-weight:800; box-shadow:0 10px 30px rgba(255,107,74,.35); z-index:40;}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(20,10,30,.6); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:24px 20px; background:#3A2350; border:1px solid var(--border); border-radius:22px 22px 0 0; transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} .modal-content{border-radius:22px;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg, var(--sun-1), var(--sun-2)); color:#2A1B4D; font-size:.78rem; font-weight:800; padding:10px 18px; border-radius:999px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:2px solid var(--sun-1); outline-offset:2px;}

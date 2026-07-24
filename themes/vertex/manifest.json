@@ -1,0 +1,12 @@
+{
+  "id": "theme.vertex",
+  "type": "theme",
+  "name": "Vertex",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Brutalist high-contrast theme: thick black borders, zero radius, hard offset shadows, electric-yellow accent.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

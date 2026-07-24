@@ -1,0 +1,12 @@
+{
+  "id": "theme.weathersync",
+  "type": "theme",
+  "name": "Weather Sync",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Dynamic theme synced to the visitor's local time of day and, if location is shared, real current weather via a no-key weather API.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa", "dynamic-weather"]
+}

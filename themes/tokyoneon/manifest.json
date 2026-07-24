@@ -1,0 +1,12 @@
+{
+  "id": "theme.tokyoneon",
+  "type": "theme",
+  "name": "Tokyo Neon",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Rainy Tokyo-night theme: soft rain-streak overlay, flickering pink/cyan neon-sign headline, wet-reflection gradient.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

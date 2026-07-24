@@ -1,0 +1,12 @@
+{
+  "id": "theme.glyphfall",
+  "type": "theme",
+  "name": "Glyphfall",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Layered 3D falling-glyph theme: three parallax canvas layers of falling code at different depths, speeds, and opacities.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

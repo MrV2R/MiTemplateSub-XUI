@@ -1,0 +1,12 @@
+{
+  "id": "theme.asyncterminal",
+  "type": "theme",
+  "name": "Async Terminal",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Live typewriter log-console theme: a real scrolling console with lines that type themselves out, blinking cursor, bracket readout.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

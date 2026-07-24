@@ -1,0 +1,112 @@
+/* =====================================================================
+   Async Terminal — live typewriter log-console theme
+   Signature: an actual scrolling log console where lines type
+   themselves out character-by-character on load (real async feel),
+   a blinking cursor, and a simple bracket progress readout. Distinct
+   from Terminal (CRT ASCII bar) — this one is about the live log feed.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+  --font-mono:'JetBrains Mono','Vazirmatn',monospace;
+  --radius:6px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg:#0C0E10;
+  --surface:#121417;
+  --border:#23262B;
+  --text:#D7DEE6;
+  --text-secondary:#7C8794;
+  --text-faint:#454C55;
+
+  --accent:#5FD3A8;
+  --accent-dim:#2E6E56;
+  --info:#5FA8D3;
+  --warn:#E0B84A;
+  --success:#5FD3A8;
+  --danger:#E0645F;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-mono); -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent); color:#0C0E10;}
+
+.container{max-width:560px; margin:0 auto; padding:22px 16px 40px;}
+
+.header{display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:16px;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-size:.98rem; font-weight:700; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.eyebrow{font-size:.66rem; color:var(--text-faint); margin:4px 0 0;}
+.badge{font-size:.64rem; font-weight:600; letter-spacing:.03em; padding:4px 10px; border-radius:4px; border:1px solid currentColor;}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+
+/* ---- Live log console (signature) ---- */
+.console-panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;}
+.console-titlebar{display:flex; align-items:center; gap:6px; padding:9px 12px; border-bottom:1px solid var(--border); background:#0F1114;}
+.console-dot{width:8px; height:8px; border-radius:50%; background:var(--border);}
+.console-titlebar span{margin-left:6px; font-size:.68rem; color:var(--text-faint);}
+.console-body{padding:14px; font-size:.78rem; line-height:1.7; min-height:140px;}
+.log-line{white-space:pre-wrap; word-break:break-word;}
+.log-line .tag{color:var(--text-faint);}
+.log-line .lvl-info{color:var(--info);}
+.log-line .lvl-ok{color:var(--success);}
+.log-line .lvl-warn{color:var(--warn);}
+.cursor{display:inline-block; width:7px; height:1em; background:var(--accent); vertical-align:text-bottom; animation:blink 1s step-end infinite;}
+@keyframes blink{ 50%{opacity:0;} }
+
+.bracket-figure{font-size:1.9rem; font-weight:700; color:var(--accent);}
+.bracket-unit{font-size:.86rem; color:var(--text-secondary); margin-left:6px;}
+.bracket-track{height:6px; background:#0C0E10; border-radius:3px; margin-top:14px; position:relative; overflow:hidden; border:1px solid var(--border);}
+.bracket-fill{position:absolute; top:0; left:0; height:100%; width:0%; background:var(--accent); border-radius:3px; transition:width 1.1s var(--ease);}
+
+.readout{border-top:1px solid var(--border); margin-top:16px; padding-top:4px;}
+.readout-row{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--border); font-size:.78rem;}
+.readout-row .k{color:var(--text-faint);}
+.readout-row .k::before{content:'$ ';}
+.readout-row .v{font-weight:600; color:var(--text);}
+
+.accordion-item{margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:6px;}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-size:.74rem; color:var(--text-secondary); padding:11px 14px;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--accent); font-size:.66rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding:0 14px 12px;}
+.stat-row{display:flex; justify-content:space-between; padding:7px 0; font-size:.74rem; border-bottom:1px solid rgba(255,255,255,.04);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row span{color:var(--text-faint);}
+.stat-row b{font-weight:700;}
+
+.section-title{font-size:.88rem; font-weight:700; margin:24px 0 12px; display:flex; align-items:baseline; gap:8px;}
+.section-title .count{font-size:.62rem; color:var(--text-faint); font-weight:400;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); border-radius:6px; margin-bottom:8px;}
+.config-id{display:flex; align-items:center; gap:10px; min-width:0;}
+.proto-chip{flex:none; width:28px; height:28px; border-radius:4px; background:rgba(95,211,168,.1); border:1px solid var(--accent-dim); display:flex; align-items:center; justify-content:center; font-size:.58rem; font-weight:700; color:var(--accent);}
+.config-name{font-size:.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-mono); font-size:.7rem; font-weight:600; padding:8px 12px; border-radius:5px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--accent); color:var(--accent);}
+.btn-small{padding:6px 10px; font-size:.66rem;}
+.btn-primary{background:var(--accent); border-color:var(--accent); color:#0C0E10; font-weight:700;}
+.btn-primary:hover{color:#0C0E10;}
+
+.footer{text-align:center; margin-top:32px; font-size:.66rem; color:var(--text-faint);}
+.footer a{color:var(--accent); text-decoration:none;}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:var(--accent); color:#0C0E10; padding:11px 20px; border-radius:6px; cursor:pointer; font-size:.74rem; font-weight:700; box-shadow:0 10px 26px rgba(0,0,0,.4); z-index:40;}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(4,5,6,.78); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:20px 18px; background:#121417; border:1px solid var(--border); border-radius:10px 10px 0 0; transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} .modal-content{border-radius:8px;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--accent); color:#0C0E10; font-size:.72rem; font-weight:700; padding:8px 16px; border-radius:5px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:1px solid var(--accent); outline-offset:2px;}

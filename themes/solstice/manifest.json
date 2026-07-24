@@ -1,0 +1,12 @@
+{
+  "id": "theme.solstice",
+  "type": "theme",
+  "name": "Solstice",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Warm sunset arc-dial theme: glowing sun-gradient dial tracking remaining data over a violet-to-orange sky.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

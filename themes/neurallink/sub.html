@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTemplateSub-XUI &middot; Neural Link</title>
+<style>
+/* =====================================================================
+   Neural Link — animated circuit theme with copy-triggered data burst
+   Signature: thin animated circuit-trace lines run along card edges,
+   and copying a config link fires a visible "packet" animation that
+   flies from the button toward the header, showing a transfer in
+   progress. Functionally distinct from Neural Net / Neural Synapse.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+  --font-display:'Sora','Vazirmatn',sans-serif;
+  --font-mono:'IBM Plex Mono','Vazirmatn',monospace;
+  --radius:14px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg:#0B0F14;
+  --surface:#11161D;
+  --border:#212B36;
+  --text:#E3EAF2;
+  --text-secondary:#8697AC;
+  --text-faint:#4C5A6B;
+
+  --link:#4FD8FF;
+  --link-dim:#2A6E82;
+  --success:#5FE0A8;
+  --danger:#FF6B7A;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-display); -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--link); color:#0B0F14;}
+
+.container{max-width:560px; margin:0 auto; padding:26px 16px 40px; position:relative;}
+
+.header{display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:18px; position:relative;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-size:1.1rem; font-weight:700; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.eyebrow{font-family:var(--font-mono); font-size:.66rem; color:var(--text-faint); letter-spacing:.05em; margin:4px 0 0;}
+.badge{font-family:var(--font-mono); font-size:.64rem; font-weight:600; letter-spacing:.03em; padding:5px 11px; border-radius:6px; border:1px solid var(--border);}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+
+/* ---- Circuit-trace hero (signature) ---- */
+.link-card{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px 20px; overflow:hidden;}
+.link-card::before, .link-card::after{
+  content:''; position:absolute; height:1px; background:linear-gradient(90deg, transparent, var(--link), transparent);
+  animation:trace 3.5s linear infinite;
+}
+.link-card::before{top:0; left:-40%; width:40%;}
+.link-card::after{bottom:0; right:-40%; width:40%; animation-delay:1.7s;}
+@keyframes trace{ to{transform:translateX(250%);} }
+
+.link-label{font-size:.68rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px;}
+.link-figure{font-size:2.6rem; font-weight:800; line-height:1; color:var(--link);}
+.link-unit{font-family:var(--font-mono); font-size:.86rem; color:var(--text-secondary); margin-left:6px;}
+
+.link-track{height:6px; background:rgba(255,255,255,.05); border-radius:3px; margin-top:18px; position:relative; overflow:hidden;}
+.link-fill{position:absolute; top:0; left:0; height:100%; width:0%; border-radius:3px; background:var(--link); box-shadow:0 0 10px rgba(79,216,255,.5); transition:width 1.1s var(--ease);}
+.link-ticks{display:flex; justify-content:space-between; margin-top:8px;}
+.link-ticks span{font-family:var(--font-mono); font-size:.62rem; color:var(--text-faint);}
+
+.stat-strip{display:flex; justify-content:space-between; margin-top:18px; padding-top:16px; border-top:1px solid var(--border);}
+.stat-strip .item{text-align:center; flex:1;}
+.stat-strip .item .k{font-size:.6rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+.stat-strip .item .v{font-family:var(--font-mono); font-size:.86rem; font-weight:600; margin-top:5px;}
+
+.accordion-item{margin-top:14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2px 16px;}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-size:.78rem; font-weight:600; color:var(--text-secondary); padding:12px 0;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--link); font-size:.7rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding-bottom:12px;}
+.stat-row{display:flex; justify-content:space-between; padding:8px 0; font-size:.8rem;}
+.stat-row span{color:var(--text-secondary);}
+.stat-row b{font-family:var(--font-mono); font-weight:600;}
+
+.section-title{font-size:1.02rem; font-weight:700; margin:26px 4px 12px; display:flex; align-items:baseline; gap:8px;}
+.section-title .count{font-family:var(--font-mono); font-size:.64rem; color:var(--text-faint); font-weight:500;}
+.config-card{position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:9px; overflow:visible;}
+.config-id{display:flex; align-items:center; gap:12px; min-width:0;}
+.proto-chip{flex:none; width:30px; height:30px; border-radius:8px; background:rgba(79,216,255,.1); border:1px solid var(--link-dim); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.58rem; font-weight:700; color:var(--link);}
+.config-name{font-size:.82rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.packet{position:fixed; width:8px; height:8px; border-radius:50%; background:var(--link); box-shadow:0 0 12px rgba(79,216,255,.9); pointer-events:none; z-index:70; transition:all .8s cubic-bezier(.2,.8,.2,1); opacity:0;}
+
+.btn{font-family:var(--font-display); font-size:.76rem; font-weight:600; padding:9px 14px; border-radius:9px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--link); color:var(--link);}
+.btn-small{padding:7px 11px; font-size:.72rem;}
+.btn-primary{background:var(--link); border-color:var(--link); color:#0B0F14; font-weight:700;}
+.btn-primary:hover{color:#0B0F14;}
+
+.footer{text-align:center; margin-top:32px; font-family:var(--font-mono); font-size:.66rem; color:var(--text-faint);}
+.footer a{color:var(--link); text-decoration:none;}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:var(--link); color:#0B0F14; padding:12px 22px; border-radius:10px; cursor:pointer; font-size:.78rem; font-weight:700; box-shadow:0 10px 26px rgba(79,216,255,.3); z-index:40;}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(3,5,7,.75); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:22px 18px; background:#11161D; border:1px solid var(--border); border-radius:16px 16px 0 0; transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} .modal-content{border-radius:14px;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--link); color:#0B0F14; font-size:.76rem; font-weight:700; padding:9px 16px; border-radius:8px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} .link-card::before, .link-card::after{display:none;} }
+a:focus-visible, button:focus-visible{outline:1px solid var(--link); outline-offset:2px;}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+
+<div id="raw-data" style="display:none;"
+  data-up="{{ .uploadByte }}"
+  data-down="{{ .downloadByte }}"
+  data-total="{{ .totalByte }}"
+  data-expire="{{ .expire }}"></div>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+
+  <header class="header">
+    <div class="id-block">
+      <h1>{{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}</h1>
+      <p class="eyebrow">Link status</p>
+    </div>
+    <span class="badge {{ if .enabled }}badge-success{{ else }}badge-danger{{ end }}">
+      {{ if .enabled }}Active{{ else }}Disabled{{ end }}
+    </span>
+  </header>
+
+  <section class="link-card">
+    <div class="link-label">Remaining</div>
+    <div><span id="link-val" class="link-figure">-</span><span id="link-unit-val" class="link-unit"></span></div>
+
+    <div class="link-track"><div id="link-fill" class="link-fill"></div></div>
+    <div class="link-ticks"><span>0</span><span>total: {{ .total }}</span></div>
+
+    <div class="stat-strip">
+      <div class="item"><div class="k">Used</div><div class="v">{{ .used }}</div></div>
+      <div class="item"><div class="k">Days left</div><div class="v" id="days-left">-</div></div>
+      <div class="item"><div class="k">Up</div><div class="v">{{ .upload }}</div></div>
+      <div class="item"><div class="k">Down</div><div class="v">{{ .download }}</div></div>
+    </div>
+  </section>
+
+  <section class="accordion">
+    <div class="accordion-item" id="advanced-accordion">
+      <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+        Diagnostics <span class="accordion-icon">&#9662;</span>
+      </button>
+      <div class="accordion-content">
+        <div class="stat-row"><span>Status</span><b>{{ if .enabled }}Active{{ else }}Disabled{{ end }}</b></div>
+        <div class="stat-row"><span>Max allowed</span><b>{{ .total }}</b></div>
+        <div class="stat-row"><span>Total uploaded</span><b>{{ .upload }}</b></div>
+        <div class="stat-row"><span>Total downloaded</span><b>{{ .download }}</b></div>
+        <div class="stat-row"><span>Expiration date</span><b id="adv-expiry">{{ .expire }}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Configurations <span class="count" id="config-count">0</span></div>
+    <div id="raw-links-container" style="display:none;">
+      {{ range .links }}
+      <div class="raw-link">{{ . }}</div>
+      {{ end }}
+    </div>
+    <div id="configs-container"></div>
+  </section>
+
+  <footer class="footer" style="padding-bottom:80px;">
+    <p>{{ .subTitle }} &bull; <a href="https://github.com/MrV2R/MiTemplateSub-XUI" target="_blank">Powered by MiTemplateSub-XUI</a></p>
+  </footer>
+
+</main>
+
+<div class="dock" onclick="document.getElementById('action-modal').classList.add('open')">Quick actions</div>
+
+<div class="modal-overlay" id="action-modal">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="font-size:1rem; margin:0;">Quick actions</h2>
+      <button class="btn btn-small" onclick="document.getElementById('action-modal').classList.remove('open')">Close</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="copyToClipboard('{{ .subUrl }}', 'Subscription link copied', this)">Copy subscription link</button>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%; margin-bottom:10px;" href="v2rayng://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to V2RayNG / v2rayN</a>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%;" href="v2ray://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to Shadowrocket / iOS</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-content" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <h3 id="qr-title" style="font-family:var(--font-mono); font-size:.8rem; word-break:break-all; margin:0 0 16px;"></h3>
+    <div style="background:#fff; padding:16px; border-radius:12px;"><canvas id="qr-canvas"></canvas></div>
+    <button class="btn" style="width:100%; margin-top:20px;" onclick="document.getElementById('qr-modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderConfigs();
+  initTrafficStats();
+  initDaysStats();
+});
+
+function initTrafficStats() {
+  const rawData = document.getElementById('raw-data');
+  if (!rawData) return;
+  const upBytes = parseInt(rawData.getAttribute('data-up') || '0', 10);
+  const downBytes = parseInt(rawData.getAttribute('data-down') || '0', 10);
+  const totalBytes = parseInt(rawData.getAttribute('data-total') || '0', 10);
+  const usedBytes = upBytes + downBytes;
+
+  const valEl = document.getElementById('link-val');
+  const unitEl = document.getElementById('link-unit-val');
+  const bar = document.getElementById('link-fill');
+
+  if (totalBytes === 0) {
+    if (valEl) valEl.innerText = '∞';
+    if (unitEl) unitEl.innerText = 'Unlimited';
+    return;
+  }
+
+  const remBytes = Math.max(0, totalBytes - usedBytes);
+  const parts = formatBytes(remBytes).split(' ');
+  if (valEl) valEl.innerText = parts[0];
+  if (unitEl) unitEl.innerText = parts[1] || '';
+
+  let percentage = (usedBytes / totalBytes) * 100;
+  if (percentage > 100) percentage = 100;
+  if (percentage < 0) percentage = 0;
+
+  if (bar) {
+    setTimeout(() => {
+      bar.style.width = percentage + '%';
+      if (percentage > 90) bar.style.background = 'var(--danger)';
+    }, 200);
+  }
+}
+
+function formatBytes(bytes) {
+  if (bytes === 0) return '0.00 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function initDaysStats() {
+  const rawData = document.getElementById('raw-data');
+  const daysLeftEl = document.getElementById('days-left');
+  const advExpiryEl = document.getElementById('adv-expiry');
+  if (!rawData) return;
+  const expireSeconds = parseInt(rawData.getAttribute('data-expire') || '0', 10);
+
+  if (expireSeconds === 0) {
+    if (daysLeftEl) daysLeftEl.innerText = '∞';
+    if (advExpiryEl) advExpiryEl.innerText = 'Unlimited';
+    return;
+  }
+  const expiryDate = new Date(expireSeconds * 1000);
+  const diffDays = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+  if (daysLeftEl) {
+    if (diffDays < 0) { daysLeftEl.innerText = '0'; daysLeftEl.style.color = 'var(--danger)'; }
+    else daysLeftEl.innerText = diffDays;
+  }
+  if (advExpiryEl) advExpiryEl.innerText = expiryDate.toLocaleDateString();
+}
+
+function firePacket(fromEl) {
+  if (!fromEl) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const target = document.querySelector('.header .badge') || document.querySelector('.header h1');
+  if (!target) return;
+  const fromRect = fromEl.getBoundingClientRect();
+  const toRect = target.getBoundingClientRect();
+
+  const packet = document.createElement('div');
+  packet.className = 'packet';
+  packet.style.left = (fromRect.left + fromRect.width / 2 - 4) + 'px';
+  packet.style.top = (fromRect.top + fromRect.height / 2 - 4) + 'px';
+  document.body.appendChild(packet);
+
+  requestAnimationFrame(() => {
+    packet.style.opacity = '1';
+    requestAnimationFrame(() => {
+      packet.style.left = (toRect.left + toRect.width / 2 - 4) + 'px';
+      packet.style.top = (toRect.top + toRect.height / 2 - 4) + 'px';
+      packet.style.opacity = '0';
+    });
+  });
+
+  setTimeout(() => packet.remove(), 900);
+}
+
+function copyToClipboard(text, msg, sourceEl) {
+  if (!text) return;
+  const showToast = () => {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.innerText = msg || 'Copied';
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+  };
+  if (sourceEl) firePacket(sourceEl);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+  } else fallbackCopy(text, showToast);
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.setAttribute('readonly', '');
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); callback(); } catch (e) { console.error(e); }
+  document.body.removeChild(ta);
+}
+
+function showQR(link, name) {
+  const modal = document.getElementById('qr-modal');
+  const title = document.getElementById('qr-title');
+  const canvas = document.getElementById('qr-canvas');
+  if (!modal || !title || !canvas) return;
+  title.innerText = name;
+  new QRious({ element: canvas, value: link, size: 200, background: 'white', foreground: '#0B0F14' });
+  modal.classList.add('open');
+}
+
+const PROTO_LABEL = { vless: 'VL', vmess: 'VM', trojan: 'TR', ss: 'SS', shadowsocks: 'SS', socks: 'SK' };
+
+function renderConfigs() {
+  const container = document.getElementById('configs-container');
+  const rawLinksContainer = document.getElementById('raw-links-container');
+  const countEl = document.getElementById('config-count');
+  if (!container || !rawLinksContainer) return;
+
+  const rawLinkEls = rawLinksContainer.querySelectorAll('.raw-link');
+  const rawLinks = [];
+  for (let i = 0; i < rawLinkEls.length; i++) {
+    const t = rawLinkEls[i].innerText.trim();
+    if (t.length > 0) rawLinks.push(t);
+  }
+  if (countEl) countEl.innerText = rawLinks.length;
+
+  if (rawLinks.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-faint); font-size:.82rem;">No configs available</div>';
+    return;
+  }
+
+  let html = '';
+  for (let j = 0; j < rawLinks.length; j++) {
+    const link = rawLinks[j];
+    let name = 'Config ' + (j + 1);
+    let protocol = 'vpn';
+    try {
+      const hashIndex = link.indexOf('#');
+      if (hashIndex !== -1) name = decodeURIComponent(link.substring(hashIndex + 1));
+      const protoIndex = link.indexOf('://');
+      if (protoIndex !== -1) protocol = link.substring(0, protoIndex).toLowerCase();
+    } catch (e) {}
+
+    const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const safeLink = link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const chip = PROTO_LABEL[protocol] || protocol.slice(0, 2).toUpperCase();
+
+    html += '<div class="config-card">';
+    html += '  <div class="config-id">';
+    html += '    <div class="proto-chip">' + chip + '</div>';
+    html += '    <div class="config-name">' + safeName + '</div>';
+    html += '  </div>';
+    html += '  <div class="config-actions">';
+    html += '    <button class="btn btn-small" onclick="copyToClipboard(\'' + safeLink + '\', \'Config copied\', this)">Copy</button>';
+    html += '    <button class="btn btn-small btn-primary" onclick="showQR(\'' + safeLink + '\', \'' + safeName + '\')">QR</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+document.addEventListener('click', (e) => {
+  ['action-modal', 'qr-modal'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && e.target === el) el.classList.remove('open');
+  });
+});
+
+(function () {
+  const isFa = (navigator.language || '').toLowerCase().startsWith('fa');
+  if (!isFa) return;
+  const dict = {
+    'Link status': 'وضعیت پیوند', 'Active': 'فعال', 'Disabled': 'غیرفعال',
+    'Remaining': 'باقی‌مانده', 'Used': 'مصرف‌شده', 'Days left': 'روز باقی‌مانده',
+    'Up': 'آپلود', 'Down': 'دانلود', 'Diagnostics': 'تشخیص', 'Status': 'وضعیت',
+    'Max allowed': 'حجم مجاز', 'Total uploaded': 'کل آپلود', 'Total downloaded': 'کل دانلود',
+    'Expiration date': 'تاریخ انقضا', 'Configurations': 'کانفیگ‌ها', 'Quick actions': 'عملیات سریع',
+    'Copy subscription link': 'کپی لینک اشتراک', 'Import to V2RayNG / v2rayN': 'افزودن به V2RayNG / v2rayN',
+    'Import to Shadowrocket / iOS': 'افزودن به Shadowrocket / iOS', 'Close': 'بستن',
+    'No configs available': 'کانفیگی موجود نیست', 'Copy': 'کپی', 'QR': 'کیو‌آر', 'Unlimited': 'نامحدود'
+  };
+  function applyLang() {
+    document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentNode;
+      if (!parent || parent.id === 'raw-links-container' || parent.classList.contains('raw-link')) continue;
+      const text = node.nodeValue.trim();
+      if (dict[text]) node.nodeValue = node.nodeValue.replace(text, dict[text]);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', applyLang);
+})();
+
+</script>
+</body>
+</html>

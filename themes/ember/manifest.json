@@ -1,0 +1,12 @@
+{
+  "id": "theme.ember",
+  "type": "theme",
+  "name": "Ember",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Fiery molten theme: glowing magma-crack progress track, charcoal cards, drifting ember gradients.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "theme.atlantisdeep",
+  "type": "theme",
+  "name": "Atlantis Deep",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Sunken underwater-city theme: submerged column silhouettes, drifting caustic-light shimmer, deep-sea teal and gold accents.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

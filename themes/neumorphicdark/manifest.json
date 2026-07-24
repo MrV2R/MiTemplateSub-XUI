@@ -1,0 +1,12 @@
+{
+  "id": "theme.neumorphicdark",
+  "type": "theme",
+  "name": "Neumorphic Dark",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Soft dark neumorphism theme: raised cards and inset progress track molded from the same grey surface, no borders, one soft accent.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTemplateSub-XUI &middot; Deus Ex</title>
+<style>
+/* =====================================================================
+   Deus Ex — carbon-black industrial augmented-HUD theme
+   Signature: hazard-stripe accent bar, bracketed HUD corner markers in
+   gold, carbon-fiber weave texture on cards, industrial monospace
+   readouts. Distinct from Vertex (brutalist white/yellow) — this one
+   is dark, dense, augmentation-console styled.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Vazirmatn:wght@500;600;700&display=swap');
+
+:root{
+  --font-display:'Oswald','Vazirmatn',sans-serif;
+  --font-mono:'IBM Plex Mono','Vazirmatn',monospace;
+  --radius:4px;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --bg:#0B0B0C;
+  --surface:#141416;
+  --carbon-a:#161618;
+  --carbon-b:#0E0E10;
+  --border:#2C2A20;
+  --text:#EDE6D3;
+  --text-secondary:#9C9482;
+  --text-faint:#5C5748;
+
+  --gold:#D4A537;
+  --gold-dim:#7A6323;
+  --success:#8FBF6A;
+  --danger:#D9483E;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-mono); -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold); color:#0B0B0C;}
+
+.hazard-bar{height:6px; background:repeating-linear-gradient(45deg, var(--gold) 0 10px, #0B0B0C 10px 20px); opacity:.8;}
+
+.container{max-width:560px; margin:0 auto; padding:24px 16px 40px;}
+
+.header{display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:18px;}
+.id-block{display:flex; flex-direction:column; min-width:0;}
+.header h1{font-family:var(--font-display); font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.eyebrow{font-size:.66rem; color:var(--text-faint); letter-spacing:.1em; text-transform:uppercase; margin:4px 0 0;}
+.badge{font-family:var(--font-display); font-size:.66rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:5px 11px; border:1px solid currentColor;}
+.badge-success{color:var(--success);}
+.badge-danger{color:var(--danger);}
+
+/* ---- Augmentation hero (signature) ---- */
+.aug-panel{position:relative; background:repeating-linear-gradient(115deg, var(--carbon-a) 0 3px, var(--carbon-b) 3px 6px); border:1px solid var(--border); border-radius:var(--radius); padding:22px 20px;}
+.aug-corner{position:absolute; width:14px; height:14px; border-color:var(--gold-dim);}
+.aug-corner.tl{top:6px; left:6px; border-top:2px solid; border-left:2px solid;}
+.aug-corner.tr{top:6px; right:6px; border-top:2px solid; border-right:2px solid;}
+.aug-corner.bl{bottom:6px; left:6px; border-bottom:2px solid; border-left:2px solid;}
+.aug-corner.br{bottom:6px; right:6px; border-bottom:2px solid; border-right:2px solid;}
+
+.aug-label{font-family:var(--font-display); font-size:.7rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.14em; margin-bottom:8px;}
+.aug-figure{font-family:var(--font-display); font-size:2.7rem; font-weight:600; line-height:1; color:var(--gold);}
+.aug-unit{font-size:.86rem; color:var(--text-secondary); margin-left:6px;}
+
+.aug-track{height:8px; background:#0B0B0C; border:1px solid var(--border); margin-top:18px; position:relative; overflow:hidden;}
+.aug-fill{position:absolute; top:0; left:0; height:100%; width:0%; background:linear-gradient(90deg, var(--gold-dim), var(--gold)); transition:width 1.1s var(--ease);}
+.aug-ticks{display:flex; justify-content:space-between; margin-top:8px;}
+.aug-ticks span{font-size:.62rem; color:var(--text-faint);}
+
+.readout{border-top:1px solid var(--border); margin-top:16px;}
+.readout-row{display:flex; justify-content:space-between; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--border); font-size:.78rem;}
+.readout-row .k{color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em;}
+.readout-row .v{font-weight:600; color:var(--text);}
+
+.accordion-item{margin-top:16px; background:var(--surface); border:1px solid var(--border);}
+.accordion-header{width:100%; display:flex; align-items:center; justify-content:space-between; background:none; border:none; cursor:pointer; font-family:var(--font-display); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary); padding:12px 14px;}
+.accordion-icon{transition:transform .25s var(--ease); color:var(--gold); font-size:.68rem;}
+.accordion-item.active .accordion-icon{transform:rotate(180deg);}
+.accordion-content{max-height:0; overflow:hidden; transition:max-height .3s var(--ease);}
+.accordion-item.active .accordion-content{max-height:320px; padding:0 14px 12px;}
+.stat-row{display:flex; justify-content:space-between; padding:7px 0; font-size:.76rem; border-bottom:1px solid rgba(255,255,255,.04);}
+.stat-row:last-child{border-bottom:none;}
+.stat-row span{color:var(--text-faint); text-transform:uppercase;}
+.stat-row b{font-weight:700;}
+
+.section-title{font-family:var(--font-display); font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; margin:26px 0 12px; display:flex; align-items:baseline; gap:8px;}
+.section-title .count{font-size:.62rem; color:var(--text-faint); font-weight:400;}
+.config-card{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; background:var(--surface); border:1px solid var(--border); margin-bottom:8px;}
+.config-id{display:flex; align-items:center; gap:10px; min-width:0;}
+.proto-chip{flex:none; width:28px; height:28px; background:rgba(212,165,55,.1); border:1px solid var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:.58rem; font-weight:700; color:var(--gold);}
+.config-name{font-size:.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.config-actions{display:flex; gap:6px; flex:none;}
+
+.btn{font-family:var(--font-display); font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; padding:8px 13px; border-radius:0; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer;}
+.btn:hover{border-color:var(--gold); color:var(--gold);}
+.btn-small{padding:6px 10px; font-size:.68rem;}
+.btn-primary{background:var(--gold); border-color:var(--gold); color:#0B0B0C; font-weight:700;}
+.btn-primary:hover{color:#0B0B0C;}
+
+.footer{text-align:center; margin-top:32px; font-size:.66rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.03em;}
+.footer a{color:var(--gold); text-decoration:none;}
+
+.dock{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; background:var(--gold); color:#0B0B0C; padding:12px 22px; cursor:pointer; font-family:var(--font-display); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; box-shadow:0 10px 26px rgba(0,0,0,.5); z-index:40;}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(4,4,4,.78); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:50;}
+.modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-content{width:100%; max-width:500px; padding:22px 18px; background:#141416; border:1px solid var(--border); transform:translateY(16px); transition:transform .3s var(--ease);}
+.modal-overlay.open .modal-content{transform:translateY(0);}
+@media (min-width:540px){ .modal-overlay{align-items:center;} }
+
+.toast{position:fixed; top:16px; left:50%; transform:translateX(-50%); background:var(--gold); color:#0B0B0C; font-size:.76rem; font-weight:700; text-transform:uppercase; padding:9px 16px; z-index:60; opacity:0; transition:opacity .25s;}
+
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+a:focus-visible, button:focus-visible{outline:1px solid var(--gold); outline-offset:2px;}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+
+<div class="hazard-bar"></div>
+
+<div id="raw-data" style="display:none;"
+  data-up="{{ .uploadByte }}"
+  data-down="{{ .downloadByte }}"
+  data-total="{{ .totalByte }}"
+  data-expire="{{ .expire }}"></div>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+
+  <header class="header">
+    <div class="id-block">
+      <h1>{{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}</h1>
+      <p class="eyebrow">Augmentation console</p>
+    </div>
+    <span class="badge {{ if .enabled }}badge-success{{ else }}badge-danger{{ end }}">
+      {{ if .enabled }}Active{{ else }}Disabled{{ end }}
+    </span>
+  </header>
+
+  <section class="aug-panel">
+    <div class="aug-corner tl"></div><div class="aug-corner tr"></div><div class="aug-corner bl"></div><div class="aug-corner br"></div>
+    <div class="aug-label">Remaining bandwidth</div>
+    <div><span id="aug-val" class="aug-figure">-</span><span id="aug-unit-val" class="aug-unit"></span></div>
+
+    <div class="aug-track"><div id="aug-fill" class="aug-fill"></div></div>
+    <div class="aug-ticks"><span>0</span><span>total: {{ .total }}</span></div>
+
+    <div class="readout">
+      <div class="readout-row"><span class="k">Used</span><span class="v">{{ .used }}</span></div>
+      <div class="readout-row"><span class="k">Days left</span><span class="v" id="days-left">-</span></div>
+      <div class="readout-row"><span class="k">Uploaded</span><span class="v">{{ .upload }}</span></div>
+      <div class="readout-row"><span class="k">Downloaded</span><span class="v">{{ .download }}</span></div>
+    </div>
+  </section>
+
+  <section class="accordion">
+    <div class="accordion-item" id="advanced-accordion">
+      <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+        Full system log <span class="accordion-icon">&#9662;</span>
+      </button>
+      <div class="accordion-content">
+        <div class="stat-row"><span>Status</span><b>{{ if .enabled }}Active{{ else }}Disabled{{ end }}</b></div>
+        <div class="stat-row"><span>Max allowed</span><b>{{ .total }}</b></div>
+        <div class="stat-row"><span>Total uploaded</span><b>{{ .upload }}</b></div>
+        <div class="stat-row"><span>Total downloaded</span><b>{{ .download }}</b></div>
+        <div class="stat-row"><span>Expiration date</span><b id="adv-expiry">{{ .expire }}</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Configurations <span class="count" id="config-count">0</span></div>
+    <div id="raw-links-container" style="display:none;">
+      {{ range .links }}
+      <div class="raw-link">{{ . }}</div>
+      {{ end }}
+    </div>
+    <div id="configs-container"></div>
+  </section>
+
+  <footer class="footer" style="padding-bottom:80px;">
+    <p>{{ .subTitle }} &bull; <a href="https://github.com/MrV2R/MiTemplateSub-XUI" target="_blank">Powered by MiTemplateSub-XUI</a></p>
+  </footer>
+
+</main>
+
+<div class="dock" onclick="document.getElementById('action-modal').classList.add('open')">Quick actions</div>
+
+<div class="modal-overlay" id="action-modal">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="font-family:var(--font-display); font-size:1rem; text-transform:uppercase; margin:0;">Quick actions</h2>
+      <button class="btn btn-small" onclick="document.getElementById('action-modal').classList.remove('open')">Close</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="copyToClipboard('{{ .subUrl }}', 'Subscription link copied')">Copy subscription link</button>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%; margin-bottom:10px;" href="v2rayng://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to V2RayNG / v2rayN</a>
+    <a class="btn" style="display:block; text-align:center; text-decoration:none; width:100%;" href="v2ray://install-sub?url={{ .subUrl }}&name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to Shadowrocket / iOS</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-content" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <h3 id="qr-title" style="font-size:.76rem; word-break:break-all; margin:0 0 16px;"></h3>
+    <div style="background:#fff; padding:14px;"><canvas id="qr-canvas"></canvas></div>
+    <button class="btn" style="width:100%; margin-top:20px;" onclick="document.getElementById('qr-modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderConfigs();
+  initTrafficStats();
+  initDaysStats();
+});
+
+function initTrafficStats() {
+  const rawData = document.getElementById('raw-data');
+  if (!rawData) return;
+  const upBytes = parseInt(rawData.getAttribute('data-up') || '0', 10);
+  const downBytes = parseInt(rawData.getAttribute('data-down') || '0', 10);
+  const totalBytes = parseInt(rawData.getAttribute('data-total') || '0', 10);
+  const usedBytes = upBytes + downBytes;
+
+  const heroValEl = document.getElementById('aug-val');
+  const heroUnitEl = document.getElementById('aug-unit-val');
+  const bar = document.getElementById('aug-fill');
+
+  if (totalBytes === 0) {
+    if (heroValEl) heroValEl.innerText = '∞';
+    if (heroUnitEl) heroUnitEl.innerText = 'Unlimited';
+    if (bar) bar.style.width = '100%';
+    return;
+  }
+
+  const remBytes = Math.max(0, totalBytes - usedBytes);
+  const parts = formatBytes(remBytes).split(' ');
+  if (heroValEl) heroValEl.innerText = parts[0];
+  if (heroUnitEl) heroUnitEl.innerText = parts[1] || '';
+
+  let percentage = (usedBytes / totalBytes) * 100;
+  if (percentage > 100) percentage = 100;
+  if (percentage < 0) percentage = 0;
+
+  if (bar) {
+    setTimeout(() => {
+      bar.style.width = percentage + '%';
+      if (percentage > 90) bar.style.background = 'var(--danger)';
+    }, 250);
+  }
+}
+
+function formatBytes(bytes) {
+  if (bytes === 0) return '0.00 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function initDaysStats() {
+  const rawData = document.getElementById('raw-data');
+  const daysLeftEl = document.getElementById('days-left');
+  const advExpiryEl = document.getElementById('adv-expiry');
+  if (!rawData) return;
+  const expireSeconds = parseInt(rawData.getAttribute('data-expire') || '0', 10);
+
+  if (expireSeconds === 0) {
+    if (daysLeftEl) daysLeftEl.innerText = '∞';
+    if (advExpiryEl) advExpiryEl.innerText = 'Unlimited';
+    return;
+  }
+  const expiryDate = new Date(expireSeconds * 1000);
+  const diffDays = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+  if (daysLeftEl) {
+    if (diffDays < 0) { daysLeftEl.innerText = '0'; daysLeftEl.style.color = 'var(--danger)'; }
+    else daysLeftEl.innerText = diffDays;
+  }
+  if (advExpiryEl) advExpiryEl.innerText = expiryDate.toLocaleDateString();
+}
+
+function copyToClipboard(text, msg) {
+  if (!text) return;
+  const showToast = () => {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.innerText = msg || 'Copied';
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+  } else fallbackCopy(text, showToast);
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.setAttribute('readonly', '');
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); callback(); } catch (e) { console.error(e); }
+  document.body.removeChild(ta);
+}
+
+function showQR(link, name) {
+  const modal = document.getElementById('qr-modal');
+  const title = document.getElementById('qr-title');
+  const canvas = document.getElementById('qr-canvas');
+  if (!modal || !title || !canvas) return;
+  title.innerText = name;
+  new QRious({ element: canvas, value: link, size: 200, background: 'white', foreground: '#0B0B0C' });
+  modal.classList.add('open');
+}
+
+const PROTO_LABEL = { vless: 'VL', vmess: 'VM', trojan: 'TR', ss: 'SS', shadowsocks: 'SS', socks: 'SK' };
+
+function renderConfigs() {
+  const container = document.getElementById('configs-container');
+  const rawLinksContainer = document.getElementById('raw-links-container');
+  const countEl = document.getElementById('config-count');
+  if (!container || !rawLinksContainer) return;
+
+  const rawLinkEls = rawLinksContainer.querySelectorAll('.raw-link');
+  const rawLinks = [];
+  for (let i = 0; i < rawLinkEls.length; i++) {
+    const t = rawLinkEls[i].innerText.trim();
+    if (t.length > 0) rawLinks.push(t);
+  }
+  if (countEl) countEl.innerText = rawLinks.length;
+
+  if (rawLinks.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-faint); font-size:.82rem;">No configs available</div>';
+    return;
+  }
+
+  let html = '';
+  for (let j = 0; j < rawLinks.length; j++) {
+    const link = rawLinks[j];
+    let name = 'Config ' + (j + 1);
+    let protocol = 'vpn';
+    try {
+      const hashIndex = link.indexOf('#');
+      if (hashIndex !== -1) name = decodeURIComponent(link.substring(hashIndex + 1));
+      const protoIndex = link.indexOf('://');
+      if (protoIndex !== -1) protocol = link.substring(0, protoIndex).toLowerCase();
+    } catch (e) {}
+
+    const safeName = name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const safeLink = link.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    const chip = PROTO_LABEL[protocol] || protocol.slice(0, 2).toUpperCase();
+
+    html += '<div class="config-card">';
+    html += '  <div class="config-id">';
+    html += '    <div class="proto-chip">' + chip + '</div>';
+    html += '    <div class="config-name">' + safeName + '</div>';
+    html += '  </div>';
+    html += '  <div class="config-actions">';
+    html += '    <button class="btn btn-small" onclick="copyToClipboard(\'' + safeLink + '\', \'Config copied\')">Copy</button>';
+    html += '    <button class="btn btn-small btn-primary" onclick="showQR(\'' + safeLink + '\', \'' + safeName + '\')">QR</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+document.addEventListener('click', (e) => {
+  ['action-modal', 'qr-modal'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && e.target === el) el.classList.remove('open');
+  });
+});
+
+(function () {
+  const isFa = (navigator.language || '').toLowerCase().startsWith('fa');
+  if (!isFa) return;
+  const dict = {
+    'Account Statement': 'صورت‌حساب اشتراک', 'Active': 'فعال', 'Disabled': 'غیرفعال',
+    'Remaining balance': 'موجودی باقی‌مانده', 'Total used': 'کل مصرف', 'Days left': 'روز باقی‌مانده',
+    'Uploaded': 'آپلود', 'Downloaded': 'دانلود', 'Full statement': 'صورت‌حساب کامل', 'Status': 'وضعیت',
+    'Max allowed': 'حجم مجاز', 'Total uploaded': 'کل آپلود', 'Total downloaded': 'کل دانلود',
+    'Expiration date': 'تاریخ انقضا', 'Configurations': 'کانفیگ‌ها', 'Quick actions': 'عملیات سریع',
+    'Copy subscription link': 'کپی لینک اشتراک', 'Import to V2RayNG / v2rayN': 'افزودن به V2RayNG / v2rayN',
+    'Import to Shadowrocket / iOS': 'افزودن به Shadowrocket / iOS', 'Close': 'بستن',
+    'No configs available': 'کانفیگی موجود نیست', 'Copy': 'کپی', 'QR': 'کیو‌آر', 'Unlimited': 'نامحدود'
+  };
+  function applyLang() {
+    document.documentElement.dir = 'rtl'; document.documentElement.lang = 'fa';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentNode;
+      if (!parent || parent.id === 'raw-links-container' || parent.classList.contains('raw-link')) continue;
+      const text = node.nodeValue.trim();
+      if (dict[text]) node.nodeValue = node.nodeValue.replace(text, dict[text]);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', applyLang);
+})();
+
+</script>
+</body>
+</html>

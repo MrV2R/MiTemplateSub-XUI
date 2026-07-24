@@ -1,0 +1,19 @@
+{
+  "id": "theme.mitemplatesub-xui",
+  "type": "theme",
+  "name": "MiTemplateSub-XUI",
+  "version": "1.0.1",
+  "author": "MrV2R",
+  "description": "A network-operations-console styled subscription theme for 3x-ui / Sanaei Panel — signal gauge, mono data readouts, dark/light ops modes.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "dark-mode",
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

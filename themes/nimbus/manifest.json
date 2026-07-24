@@ -1,0 +1,12 @@
+{
+  "id": "theme.nimbus",
+  "type": "theme",
+  "name": "Nimbus",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Clean SaaS dashboard theme: soft circular progress ring, airy card layout, light mode, blue accent.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}

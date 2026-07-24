@@ -1,0 +1,12 @@
+{
+  "id": "theme.pulse",
+  "type": "theme",
+  "name": "Pulse",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Neon radar-styled theme with a heartbeat sweep ring, terminal-styled config rows, and protocol-colored edges.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["dark-mode", "responsive", "clipboard", "qr-code", "rtl-fa", "animations"]
+}

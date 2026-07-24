@@ -1,0 +1,440 @@
+{
+  "version": "2.0.0",
+  "packages": [
+    {
+      "id": "mi-signal",
+      "name": "Signal",
+      "description": "Network-operations-console styled theme: animated traffic gauge, mono data readouts, dark/light ops modes, RTL Persian interface.",
+      "type": "theme",
+      "latest": "1.0.1",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/mi-signal.zip"
+        },
+        "1.0.1": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/mi-signal.zip"
+        }
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "description": "Soft gradient-mesh glassmorphism theme with a glowing liquid traffic meter and drifting aurora light.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/aurora.zip"
+        }
+      }
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "description": "Quiet luxury, private-ledger styled theme: serif balance figure, brass fill-line, real statement of usage figures.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/obsidian.zip"
+        }
+      }
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "description": "Neon radar-styled theme with a heartbeat sweep ring, terminal-styled config rows, protocol-colored edges.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/pulse.zip"
+        }
+      }
+    },
+    {
+      "id": "nimbus",
+      "name": "Nimbus",
+      "description": "Clean SaaS dashboard theme: soft circular progress ring, airy card layout, light mode, blue accent.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/nimbus.zip"
+        }
+      }
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "description": "Retro CRT hacker-console theme: phosphor-green monospace, scanline overlay, ASCII boot-bar meter.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/terminal.zip"
+        }
+      }
+    },
+    {
+      "id": "origami",
+      "name": "Origami",
+      "description": "Warm paper-fold theme: cream card with a folded corner, dashed fold-lines, terracotta ink accents.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/origami.zip"
+        }
+      }
+    },
+    {
+      "id": "solstice",
+      "name": "Solstice",
+      "description": "Warm sunset arc-dial theme: glowing sun-gradient dial tracking remaining data over a violet-to-orange sky.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/solstice.zip"
+        }
+      }
+    },
+    {
+      "id": "vertex",
+      "name": "Vertex",
+      "description": "Brutalist high-contrast theme: thick black borders, zero radius, hard offset shadows, electric-yellow accent.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/vertex.zip"
+        }
+      }
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "description": "Icy glacial theme: hexagonal ice-crystal ring, frozen glass-blue backdrop, faceted frosted cards.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/frost.zip"
+        }
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "description": "Fiery molten theme: glowing magma-crack progress track, charcoal cards, drifting ember gradients.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/ember.zip"
+        }
+      }
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher",
+      "description": "Matrix digital-rain cyberpunk theme: live falling-code canvas, neon cyan/magenta duotone, segmented hex meter.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/cipher.zip"
+        }
+      }
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "description": "Deep space galaxy theme: twinkling starfield canvas, an orbiting data ring around a planet-like core, cosmic nebula glow.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/nebula.zip"
+        }
+      }
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome",
+      "description": "Liquid metal theme: brushed-steel panels with a mercury specular sweep, polished chrome progress rail, silver-blue gradients.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/chrome.zip"
+        }
+      }
+    },
+    {
+      "id": "cathedral",
+      "name": "Cathedral",
+      "description": "Stained-glass gothic theme: a leaded rose-window hero in jewel tones, gold accents, dark stone backdrop.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/cathedral.zip"
+        }
+      }
+    },
+    {
+      "id": "neuromancer",
+      "name": "Neuromancer",
+      "description": "Dark neon-green cyberpunk theme: scrolling hex-code ticker, glowing data-vein progress line, encrypted-feed console look.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neuromancer.zip"
+        }
+      }
+    },
+    {
+      "id": "neonnoir",
+      "name": "Neon Noir",
+      "description": "Rain-slicked detective noir theme: deep purple/magenta glow, venetian-blind light stripes, cinematic italic display type.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neonnoir.zip"
+        }
+      }
+    },
+    {
+      "id": "ghostprotocol",
+      "name": "Ghost Protocol",
+      "description": "Matte holographic spy-thriller theme: slow scan-line sweep, HUD corner brackets, cold cyan holo accents.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/ghostprotocol.zip"
+        }
+      }
+    },
+    {
+      "id": "deusex",
+      "name": "Deus Ex",
+      "description": "Carbon-black industrial augmented-HUD theme: hazard-stripe accent bar, gold HUD corner brackets, carbon-weave cards.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/deusex.zip"
+        }
+      }
+    },
+    {
+      "id": "asyncterminal",
+      "name": "Async Terminal",
+      "description": "Live typewriter log-console theme: a real scrolling console with lines that type themselves out, blinking cursor, bracket readout.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/asyncterminal.zip"
+        }
+      }
+    },
+    {
+      "id": "aicore",
+      "name": "A.I. Core",
+      "description": "Deep electric-blue AI theme: a pulsing core orb with an animated ECG-style heartbeat waveform ring.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/aicore.zip"
+        }
+      }
+    },
+    {
+      "id": "volcanicash",
+      "name": "Volcanic Ash",
+      "description": "Charcoal ash-grey theme: drifting ash-particle canvas, thin glowing red crack-veins running through the hero card.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/volcanicash.zip"
+        }
+      }
+    },
+    {
+      "id": "desertmirage",
+      "name": "Desert Mirage",
+      "description": "Warm sandy desert theme: golden dune-line progress track, terracotta accents, sun-baked calm palette.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/desertmirage.zip"
+        }
+      }
+    },
+    {
+      "id": "minimallight",
+      "name": "Minimal Light",
+      "description": "Pure white, ultra-clean theme: no cards, generous whitespace, a single thin-line progress rule, confident large type.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/minimallight.zip"
+        }
+      }
+    },
+    {
+      "id": "dragonscale",
+      "name": "Dragon Scale",
+      "description": "Deep green and polished gold scale-texture theme: overlapping scallop pattern, glossy gold rules and accents.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/dragonscale.zip"
+        }
+      }
+    },
+    {
+      "id": "neuralnet",
+      "name": "Neural Net",
+      "description": "Interconnected neural-node network theme: an SVG node/edge grid with light pulses travelling along the connections.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neuralnet.zip"
+        }
+      }
+    },
+    {
+      "id": "biohacker",
+      "name": "Bio-Hacker",
+      "description": "Acid-green genetic-lab theme: an SVG DNA double-helix beside the readout, petri-dish accents, carbon-black lab console.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/biohacker.zip"
+        }
+      }
+    },
+    {
+      "id": "glassmorphismpro",
+      "name": "Glassmorphism Pro",
+      "description": "Advanced frosted-glass theme: four large colorful light blobs drifting behind heavily blurred glass cards.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/glassmorphismpro.zip"
+        }
+      }
+    },
+    {
+      "id": "glyphfall",
+      "name": "Glyphfall",
+      "description": "Layered 3D falling-glyph theme: three parallax canvas layers of falling code at different depths, speeds, and opacities.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/glyphfall.zip"
+        }
+      }
+    },
+    {
+      "id": "tokyoneon",
+      "name": "Tokyo Neon",
+      "description": "Rainy Tokyo-night theme: soft rain-streak overlay, flickering pink/cyan neon-sign headline, wet-reflection gradient.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/tokyoneon.zip"
+        }
+      }
+    },
+    {
+      "id": "atlantisdeep",
+      "name": "Atlantis Deep",
+      "description": "Sunken underwater-city theme: submerged column silhouettes, drifting caustic-light shimmer, deep-sea teal and gold accents.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/atlantisdeep.zip"
+        }
+      }
+    },
+    {
+      "id": "neumorphicdark",
+      "name": "Neumorphic Dark",
+      "description": "Soft dark neumorphism theme: raised cards and inset progress track molded from the same grey surface, no borders, one soft accent.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neumorphicdark.zip"
+        }
+      }
+    },
+    {
+      "id": "phantomshell",
+      "name": "Phantom Shell",
+      "description": "Dark smoky-glass theme: faint floating holographic wireframe shapes drifting behind smoked-glass cards, green/blue dual-tone glow.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/phantomshell.zip"
+        }
+      }
+    },
+    {
+      "id": "neurallink",
+      "name": "Neural Link",
+      "description": "Animated circuit theme with a copy-triggered data-packet transfer animation flying from the button to the header.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neurallink.zip"
+        }
+      }
+    },
+    {
+      "id": "neuralsynapse",
+      "name": "Neural Synapse",
+      "description": "Organic dendritic brain-synapse theme: branching SVG dendrite lines with fast thin electric sparks, warm bio pink/purple palette.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/neuralsynapse.zip"
+        }
+      }
+    },
+    {
+      "id": "weathersync",
+      "name": "Weather Sync",
+      "description": "Dynamic theme synced to the visitor's local time of day and, if location is shared, real current weather via a no-key weather API.",
+      "type": "theme",
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "url": "https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/packages/weathersync.zip"
+        }
+      }
+    }
+  ]
+}

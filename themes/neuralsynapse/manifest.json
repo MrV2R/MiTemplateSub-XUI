@@ -1,0 +1,12 @@
+{
+  "id": "theme.neuralsynapse",
+  "type": "theme",
+  "name": "Neural Synapse",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Organic dendritic brain-synapse theme: branching SVG dendrite lines with fast thin electric sparks, warm bio pink/purple palette.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": ["responsive", "clipboard", "qr-code", "rtl-fa"]
+}
