@@ -1,0 +1,18 @@
+{
+  "id": "theme.arcade",
+  "type": "theme",
+  "name": "Arcade",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "8-bit arcade theme: a segmented pixel health bar for traffic, CRT scanlines and a blinking READY prompt.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

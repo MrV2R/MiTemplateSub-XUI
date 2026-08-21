@@ -1,0 +1,51 @@
+MiTemplateSub-XUI (MiXui) — Real terminal output, captured live
+from theme-manager/lib/ui.sh on 2026-08-21. This replaces the old
+"NeoTemplate - Package Manager.txt" preview, which showed the
+wrong project name, an outdated 5-option menu, and no credit line.
+
+─────────────────────────────────────────────────────────────────
+
+MiXui — MiTemplateSub-XUI theme manager  v1.1.0
+50 subscription-page themes for 3x-ui
+──────────────────────────────────────────────
+1) Install a theme
+2) Update installed themes
+3) List installed themes
+4) Remove a theme
+5) Search themes
+6) Update MiXui itself
+7) Help
+8) Exit
+
+──────────────────────────────────────────────
+  📡 Channel: @MrV2R      👤 by: @MilooliM
+
+Select an option: 1
+Fetching available themes...
+
+  🎉
+╭────────────────────────────────╮
+│  THEME INSTALLED SUCCESSFULLY  │
+╰────────────────────────────────╯
+
+  Theme Name : Weather Sync
+
+  ⚠️
+╭───────────────────────╮
+│  CRITICAL FINAL STEP  │
+╰───────────────────────╯
+  You MUST apply this theme in your 3x-ui panel settings!
+
+  1. Open your 3x-ui panel
+  2. Go to: Panel Settings -> Subscription -> Sub Theme Directory
+  3. Copy the exact path below and paste it into the box:
+
+╭─────────────────────────────────────────╮
+│  /etc/3x-ui/sub_templates/weathersync/  │
+╰─────────────────────────────────────────╯
+
+  Don't forget to click Save in the panel!
+
+──────────────────────────────────────────────
+  📡 Channel: @MrV2R      👤 by: @MilooliM
+

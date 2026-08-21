@@ -2,170 +2,209 @@
 
 ![Views](https://komarev.com/ghpvc/?username=MrV2R&repo=MiTemplateSub-XUI&label=Views&color=orange&style=flat-square)
 
-**MiTemplateSub-XUI** is a collection of modern, premium subscription-page themes for [3x-ui](https://github.com/MHSanaei/3x-ui) / Sanaei Panel — including **Signal**, a new network-operations-console styled theme with a live traffic gauge.
+**MiTemplateSub-XUI** مجموعه‌ای از **۵۰ قالب** مدرن برای صفحهٔ اشتراک پنل
+[3x-ui](https://github.com/MHSanaei/3x-ui) (ثنایی) است، به‌همراه یک مدیر قالب خط‌فرمانی به نام **MiXui**.
+
+A collection of **50 premium subscription-page themes** for 3x-ui / Sanaei Panel,
+shipped with a command-line theme manager called **MiXui**.
 
 ---
 
 ## 🇮🇷 راهنمای نصب (فارسی)
-سلام دوستان.
-اینجا تعدادی قالب طراحی شده که با استفاده از قابلیت Custom Template پنل ثنایی، به‌راحتی نصب و فعال می‌شن تا از تم بهتر و خاص‌تری برای ارائه به کاربرانتون استفاده کنید.
 
-### چطوری نصبش کنیم؟
-کافیه دستور زیر رو توی ترمینال سرورتون اجرا کنید:
+### ۱) نصب مدیر قالب
+دستور زیر را با کاربر `root` روی سرور اجرا کنید:
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/theme-manager/install.sh)
 ```
-*(پس از اجرا، دستور `neotemplate` را بزنید تا منوی مدیریت قالب‌ها باز شود.)*
 
-پیش از اجرای دستور نصب ، حتماً دستور زیر را در ترمینال سرور خود اجرا کنید تا ابزارهای ضروری برای استخراج فایل‌ها و پردازش تنظیمات نصب شوند :
+بعد از نصب، هر وقت خواستید فقط کافی است دستور زیر را بزنید تا منو باز شود:
+
 ```bash
-apt update && apt install -y unzip jq
+MiXui
 ```
 
-### مرحله مهم: تنظیم قالب در پنل
-پس از نصب و فعال‌سازی هر قالب، یک مسیر (آدرس فایل) به شما داده می‌شود، مثلاً:
-`/etc/3x-ui/sub_templates/mi-signal/`
+> پیش‌نیازها: `curl` `unzip` `jq` `tar` (و `zip` فقط برای ساخت قالب).
+> نصب سریع: `apt update && apt install -y curl unzip jq tar zip`
 
-این مسیر رو کپی کرده و در **Panel Settings → Subscription → Profile → Sub Theme Directory** جای‌گذاری کنید.
+### ۲) نصب قالب
+از منو گزینهٔ **Install Package** را بزنید، یا مستقیم:
+
+```bash
+MiXui install frost
+MiXui search neon
+MiXui list
+```
+
+### ۳) مرحلهٔ مهم: ثبت مسیر در پنل
+بعد از نصب، یک مسیر به شما داده می‌شود، مثلاً:
+
+`/etc/3x-ui/sub_templates/frost/`
+
+این مسیر را کپی کنید و در **Panel Settings → Subscription → Sub Theme Directory** بچسبانید و **Save** بزنید.
+برای برگشت به صفحهٔ پیش‌فرض، همین فیلد را خالی کنید.
+
+📘 راهنمای کامل و تصویری: فایل [`MiTemplateSub-XUI-Install.html`](MiTemplateSub-XUI-Install.html) را در مرورگر باز کنید.
+این راهنما شامل بخش «آپلود پروژه روی گیت‌هاب با Git» هم هست: از نصب گیت و ساخت توکن یا کلید SSH
+تا کامیت، پوش، تأیید آدرس‌های خام و اجرای نهایی روی سرور.
 
 ---
 
-## 🇬🇧 Installation Guide (English)
-Welcome to MiTemplateSub-XUI!
-A collection of modern, premium subscription-page themes for Sanaei Panel (3x-ui).
+## 🇬🇧 Installation (English)
 
-### How to Install?
 ```bash
+# 1. install the manager (as root)
 bash <(curl -Ls https://raw.githubusercontent.com/MrV2R/MiTemplateSub-XUI/main/theme-manager/install.sh)
+
+# 2. open the menu any time
+MiXui
+
+# or install directly
+MiXui install frost
 ```
-*(After installation, run `neotemplate` to open the Theme Manager menu.)*
 
-### Important Step: Applying the Theme
-After activating a theme, you'll get a path such as:
-`/etc/3x-ui/sub_templates/mi-signal/`
+Then paste the printed path (e.g. `/etc/3x-ui/sub_templates/frost/`) into
+**Panel Settings → Subscription → Sub Theme Directory** and click **Save**.
 
-Paste that path into **Panel Settings → Subscription → Profile → Sub Theme Directory**.
+### Commands
 
----
+| Command | What it does |
+| --- | --- |
+| `MiXui` | open the interactive menu |
+| `MiXui search <query>` | search the registry |
+| `MiXui install <id>[@version]` | install a theme |
+| `MiXui list` | list installed themes |
+| `MiXui upgrade` | check for and apply theme updates |
+| `MiXui remove <id>` | remove a theme |
+| `MiXui build <path>` | package your own theme folder |
+| `MiXui self-update` | update MiXui itself |
+| `MiXui version` | print the installed version |
+| `MiXui help` | show all commands |
 
-## 📸 Themes
+> `mixui`, `neotemplate` and `3x-ui-theme` are kept as aliases of the same command.
 
-### Signal
-Network-operations-console read: animated circular traffic gauge, mono data readouts, dark/light ops modes, protocol chips, automatic Persian (RTL) interface. [`themes/mi-signal`](themes/mi-signal/README.md).
-
-### Aurora
-Soft gradient-mesh glassmorphism: drifting violet/pink/cyan light behind frosted-glass cards, glowing liquid traffic ring. [`themes/aurora`](themes/aurora/README.md).
-
-### Obsidian
-Quiet luxury, private-ledger styling: serif balance figure, brass fill-line, a real statement of usage figures — no glow, no gradients. [`themes/obsidian`](themes/obsidian/README.md).
-
-### Pulse
-Neon radar theme: heartbeat sweep ring tracking your traffic, terminal-styled config rows, protocol-colored edges. [`themes/pulse`](themes/pulse/README.md).
-
-### Nimbus
-Clean SaaS dashboard theme: a soft circular progress ring, airy card layout, light mode, calm blue accent. [`themes/nimbus`](themes/nimbus/README.md).
-
-### Terminal
-Retro CRT hacker-console theme: phosphor-green monospace, scanline overlay, ASCII boot-sequence bar. [`themes/terminal`](themes/terminal/README.md).
-
-### Origami
-Warm paper-fold theme: a cream card with a folded corner, dashed fold-line dividers, terracotta ink accents. [`themes/origami`](themes/origami/README.md).
-
-### Solstice
-Warm sunset arc-dial theme: a glowing sun-gradient dial tracking remaining data over a violet-to-orange sky. [`themes/solstice`](themes/solstice/README.md).
-
-### Vertex
-Brutalist high-contrast theme: thick black borders, zero radius, hard offset shadows, electric-yellow accent. [`themes/vertex`](themes/vertex/README.md).
-
-### Frost
-Icy glacial theme: a hexagonal ice-crystal ring on a frozen glass-blue backdrop with faceted frosted cards. [`themes/frost`](themes/frost/README.md).
-
-### Ember
-Fiery molten theme: a glowing magma-crack progress track on charcoal-black cards with drifting ember gradients. [`themes/ember`](themes/ember/README.md).
-
-### Cipher
-Matrix digital-rain cyberpunk theme: a live falling-code canvas, neon cyan/magenta duotone, segmented hex meter. [`themes/cipher`](themes/cipher/README.md).
-
-### Nebula
-Deep space galaxy theme: a twinkling starfield canvas behind an orbiting data ring around a planet-like core. [`themes/nebula`](themes/nebula/README.md).
-
-### Chrome
-Liquid metal theme: brushed-steel panels with a mercury specular sweep and a polished chrome progress rail. [`themes/chrome`](themes/chrome/README.md).
-
-### Cathedral
-Stained-glass gothic theme: a leaded rose-window hero in jewel tones with gold accents on a dark stone backdrop. [`themes/cathedral`](themes/cathedral/README.md).
-
-### Neuromancer
-Dark neon-green cyberpunk theme: a scrolling hex-code ticker above a glowing data-vein progress line. [`themes/neuromancer`](themes/neuromancer/README.md).
-
-### Neon Noir
-Rain-slicked detective noir theme: deep purple/magenta glow behind venetian-blind light stripes, cinematic italic type. [`themes/neonnoir`](themes/neonnoir/README.md).
-
-### Ghost Protocol
-Matte holographic spy-thriller theme: a slow scan-line sweep across a panel framed by HUD corner brackets. [`themes/ghostprotocol`](themes/ghostprotocol/README.md).
-
-### Deus Ex
-Carbon-black industrial augmented-HUD theme: a hazard-stripe bar over carbon-weave panels with gold HUD brackets. [`themes/deusex`](themes/deusex/README.md).
-
-### Async Terminal
-Live typewriter log-console theme: a real console that types out actual usage data character-by-character. [`themes/asyncterminal`](themes/asyncterminal/README.md).
-
-### A.I. Core
-Deep electric-blue AI theme: a pulsing core orb inside an animated ECG-style heartbeat waveform ring. [`themes/aicore`](themes/aicore/README.md).
-
-### Volcanic Ash
-Charcoal ash-grey theme: drifting ash particles over a hero card laced with glowing red crack-veins. [`themes/volcanicash`](themes/volcanicash/README.md).
-
-### Desert Mirage
-Warm sandy desert theme: a golden dune-line progress track over a sun-baked terracotta gradient. [`themes/desertmirage`](themes/desertmirage/README.md).
-
-### Minimal Light
-Pure white, ultra-clean theme: no cards, generous whitespace, a single hairline progress rule. [`themes/minimallight`](themes/minimallight/README.md).
-
-### Dragon Scale
-Deep green and polished gold theme: a faint scallop scale-texture with glossy gold rules and accents. [`themes/dragonscale`](themes/dragonscale/README.md).
-
-### Neural Net
-Interconnected neural-node network theme: an SVG node/edge grid with light pulses travelling along the connections. [`themes/neuralnet`](themes/neuralnet/README.md).
-
-### Bio-Hacker
-Acid-green genetic-lab theme: an animated SVG DNA double-helix beside the usage readout. [`themes/biohacker`](themes/biohacker/README.md).
-
-### Glassmorphism Pro
-Advanced frosted-glass theme: four large colorful blurred light blobs drifting behind heavy glass cards. [`themes/glassmorphismpro`](themes/glassmorphismpro/README.md).
-
-### Glyphfall
-Layered 3D falling-glyph theme: three parallax canvas layers of falling code at different depths. [`themes/glyphfall`](themes/glyphfall/README.md).
-
-### Tokyo Neon
-Rainy Tokyo-night theme: a soft rain-streak overlay under a flickering pink/cyan neon-sign headline. [`themes/tokyoneon`](themes/tokyoneon/README.md).
-
-### Atlantis Deep
-Sunken underwater-city theme: submerged column silhouettes and drifting caustic-light shimmer. [`themes/atlantisdeep`](themes/atlantisdeep/README.md).
-
-### Neumorphic Dark
-Soft dark neumorphism theme: raised cards and an inset progress track molded from one grey surface. [`themes/neumorphicdark`](themes/neumorphicdark/README.md).
-
-### Phantom Shell
-Dark smoky-glass theme: faint holographic wireframe shapes drifting behind smoked-glass cards. [`themes/phantomshell`](themes/phantomshell/README.md).
-
-### Neural Link
-Animated circuit theme: tapping "Copy" fires a glowing data-packet that flies to the header. [`themes/neurallink`](themes/neurallink/README.md).
-
-### Neural Synapse
-Organic dendritic brain-synapse theme: branching SVG dendrites with fast electric sparks. [`themes/neuralsynapse`](themes/neuralsynapse/README.md).
-
-### Weather Sync
-Dynamic theme synced to the visitor's local time of day and, with permission, real current weather. [`themes/weathersync`](themes/weathersync/README.md).
+Every download is verified against the `sha256` checksum published in `registry.json`;
+a package that does not match is discarded and nothing is installed.
+Re-running the installer upgrades MiXui **without** overwriting your `/etc/3x-ui-theme-manager/config.json`.
 
 ---
 
-## 💖 Donation (حمایت مالی)
-اگر این پروژه براتون مفید بوده، می‌تونید از طریق زیر حمایت کنید:
+## 🎨 قالب‌ها / Themes (50)
+
+| Theme | ID | توضیح |
+| --- | --- | --- |
+| **Signal** | `mi-signal` | کنسول عملیات شبکه؛ گیج ترافیک متحرک، اعداد مونو، حالت روز و شب، رابط فارسی راست‌چین. |
+| **Aurora** | `aurora` | شیشه‌ای با مِش گرادیانی نرم و حلقهٔ مایع درخشان ترافیک. |
+| **Obsidian** | `obsidian` | لوکسِ آرام و دفتری؛ عدد سریف، خط پرشدنِ برنجی، بدون درخشش. |
+| **Pulse** | `pulse` | رادار نئونی با حلقهٔ ضربان و ردیف‌های کانفیگ به سبک ترمینال. |
+| **Nimbus** | `nimbus` | داشبورد SaaS تمیز؛ حلقهٔ پیشرفت نرم، حالت روشن، لهجهٔ آبی. |
+| **Terminal** | `terminal` | کنسول CRT رترو؛ مونوی سبز فسفری، خطوط اسکن، نوار بوت ASCII. |
+| **Origami** | `origami` | کاغذ تاشدهٔ گرم؛ کارت کرم با گوشهٔ تا و خطوط چین‌دار. |
+| **Solstice** | `solstice` | عقربهٔ کمانی غروب؛ صفحهٔ خورشیدی روی آسمان بنفش تا نارنجی. |
+| **Vertex** | `vertex` | بروتالیست پرکنتراست؛ قاب سیاه ضخیم، سایهٔ سخت، زرد الکتریکی. |
+| **Frost** | `frost` | یخچالی؛ حلقهٔ کریستال شش‌ضلعی روی پس‌زمینهٔ آبی یخ‌زده. |
+| **Ember** | `ember` | مذاب و آتشین؛ مسیر پیشرفت با ترک‌های گدازه روی زغالی. |
+| **Cipher** | `cipher` | بارانِ کد ماتریسی؛ بوم زندهٔ کد، دوتون فیروزه‌ای و سرخابی. |
+| **Nebula** | `nebula` | کهکشانی؛ میدان ستارهٔ چشمک‌زن و حلقهٔ مداری دور هستهٔ سیاره‌ای. |
+| **Chrome** | `chrome` | فلز مایع؛ پنل فولاد براش‌خورده با درخشش جیوه‌ای. |
+| **Cathedral** | `cathedral` | ویترای گوتیک؛ گل‌پنجرهٔ سربی با رنگ‌های جواهری و طلایی. |
+| **Neuromancer** | `neuromancer` | سایبرپانک سبز نئونی؛ نوار هگز روان و خط رگ دادهٔ درخشان. |
+| **Neon Noir** | `neonnoir` | نوآر بارانی؛ درخشش بنفش و سرخابی پشت نوارهای نور کرکره‌ای. |
+| **Ghost Protocol** | `ghostprotocol` | جاسوسیِ هولوگرافیک مات؛ جاروی خط اسکن و براکت‌های HUD. |
+| **Deus Ex** | `deusex` | صنعتیِ کربنی؛ نوار خطر راه‌راه و براکت‌های طلایی HUD. |
+| **Async Terminal** | `asyncterminal` | کنسول لاگ زنده؛ داده‌های واقعی کاراکتر‌به‌کاراکتر تایپ می‌شوند. |
+| **A.I. Core** | `aicore` | آبی الکتریکی؛ گویِ تپنده داخل حلقهٔ موج ضربان ECG. |
+| **Volcanic Ash** | `volcanicash` | خاکستریِ زغالی؛ ذرات خاکستر شناور و رگه‌های ترکِ قرمز. |
+| **Desert Mirage** | `desertmirage` | کویریِ گرم؛ مسیر تپه‌های طلایی روی گرادیان آفتاب‌سوخته. |
+| **Minimal Light** | `minimallight` | سفید خالص و فوق‌تمیز؛ بدون کارت، یک خط پیشرفت مویی. |
+| **Dragon Scale** | `dragonscale` | سبز عمیق و طلای صیقلی؛ بافت فلس با خطوط براق. |
+| **Neural Net** | `neuralnet` | شبکهٔ گره و یال SVG با پالس نوری روی اتصال‌ها. |
+| **Bio-Hacker** | `biohacker` | آزمایشگاه ژنتیک سبز اسیدی؛ مارپیچ DNA متحرک. |
+| **Glassmorphism Pro** | `glassmorphismpro` | شیشهٔ مات پیشرفته؛ چهار لکهٔ نور رنگی شناور پشت کارت‌ها. |
+| **Glyphfall** | `glyphfall` | سقوط سه‌لایهٔ نویسه با پارالاکس عمق. |
+| **Tokyo Neon** | `tokyoneon` | شب بارانی توکیو؛ رگهٔ باران و تابلوی نئون صورتی و فیروزه‌ای. |
+| **Atlantis Deep** | `atlantisdeep` | شهر غرق‌شده؛ ستون‌های زیر آب و لرزش نور کاستیک. |
+| **Neumorphic Dark** | `neumorphicdark` | نئومورفیسم نرم تیره؛ کارت برجسته و شیار فرورفتهٔ پیشرفت. |
+| **Phantom Shell** | `phantomshell` | شیشهٔ دودیِ تیره؛ وایرفریم‌های هولوگرافیک شناور. |
+| **Neural Link** | `neurallink` | مدار متحرک؛ با زدن کپی یک بستهٔ داده به هدر پرواز می‌کند. |
+| **Neural Synapse** | `neuralsynapse` | دندریت‌های منشعب با جرقه‌های الکتریکی سریع. |
+| **Weather Sync** | `weathersync` | همگام با ساعت محلی بازدیدکننده و آب‌وهوای واقعی همان لحظه. |
+| **Sakura** | `sakura` | شکوفهٔ گیلاس؛ گلبرگ‌های در حال بارش و حلقهٔ پنج‌گلبرگی ترافیک. |
+| **Blueprint** | `blueprint` | نقشهٔ فنی؛ کاغذ شطرنجی آبی، خط اندازه‌گذاری با فلش و کادر مهر. |
+| **Vinyl** | `vinyl` | گرامافون؛ صفحهٔ شیاردار چرخان و بازوی صوتی که مصرف را نشان می‌دهد. |
+| **Cassette** | `cassette` | نوار کاست؛ دو قرقره که به نسبت مصرف و باقی‌مانده پر و خالی می‌شوند. |
+| **Boarding Pass** | `boardingpass` | کارت پرواز؛ ته‌بلیت پرفراژ، بارکد و هواپیما روی نقطهٔ مصرف. |
+| **Arcade** | `arcade` | آرکید ۸ بیتی؛ نوار جان پیکسلی، خطوط اسکن CRT و پیام چشمک‌زن. |
+| **Comic Pop** | `comicpop` | کمیک پاپ‌آرت؛ نقطه‌چین هافتون، قاب جوهری و ستارهٔ انفجاری درصد. |
+| **Zen Garden** | `zengarden` | باغ ذن؛ موج‌های شن شانه‌خورده دور یک سنگ، به‌اندازهٔ حجم باقی‌مانده. |
+| **Receipt** | `receipt` | رسید حرارتی؛ لبهٔ پاره، ردیف‌های نقطه‌چین و مانده با بارکد. |
+| **Mission Control** | `mission` | کنترل مأموریت؛ شمارش معکوس کهربایی، اسیلوسکوپ زنده و چراغ وضعیت. |
+| **Vaporwave** | `vaporwave` | ویپورویو؛ خورشید نواری روی شبکهٔ پرسپکتیو متحرک با تایپ کرومی. |
+| **Holo Card** | `holocard` | کارت هولوگرافیک؛ کارت با حرکت انگشت خم می‌شود و فویل می‌درخشد. |
+| **Lava Lamp** | `lavalamp` | لاوالامپ؛ حباب‌های چسبناک و لولهٔ شیشه‌ای که سطح مایعش باقی‌مانده است. |
+| **Metro Line** | `metroline` | نقشهٔ مترو؛ چهار ایستگاه از صفر تا سقف حجم و قطاری روی مصرف فعلی. |
+
+هر قالب در `themes/<id>/` قرار دارد و فایل آمادهٔ نصبش در `packages/<id>.zip` است.
+
+---
+
+## 🛠 ساخت قالب اختصاصی
+
+ساختار پوشهٔ قالب:
+
+```
+my-theme/
+├── index.html      # اجباری — CSS و JS باید داخلش inline باشند
+├── sub.html        # ورودی جایگزین بعضی نسخه‌های پنل
+├── manifest.json   # اجباری — id، name، version، author
+├── assets/         # منبع CSS/JS (پنل مستقیم نمی‌خواندشان)
+├── README.md
+└── LICENSE
+```
+
+بسته‌بندی برای انتشار:
+
+```bash
+MiXui build ./themes/my-theme
+```
+
+### نگه‌داری مخزن (برای توسعه‌دهنده)
+
+بعد از افزودن یا تغییر یک قالب، این اسکریپت همهٔ بسته‌های `packages/` را دوباره می‌سازد و
+`registry.json` را با چک‌سام `sha256` هر بسته از نو می‌نویسد:
+
+```bash
+python3 tools/build-registry.py            # بازسازی بسته‌ها و رجیستری
+python3 tools/build-registry.py --check    # فقط بررسی هم‌خوانی، بدون تغییر فایل
+```
+
+سپس:
+
+```bash
+git add -A
+git commit -m "theme: <id> v1.0.1"
+git push origin main
+```
+
+> شاخه باید `main` باشد؛ همهٔ آدرس‌های دانلود در `registry.json` روی `/main/` ثابت شده‌اند.
+> فایل `.gitattributes` را حذف نکنید — جلوی خراب شدن اسکریپت‌ها با انتهای خط ویندوزی (CRLF) را می‌گیرد.
+
+متغیرهای در دسترس در قالب (Go `html/template`) در
+[`theme-manager/docs/custom-subscription-templates.md`](theme-manager/docs/custom-subscription-templates.md)
+و در راهنمای HTML فهرست شده‌اند.
+
+---
+
+## 💖 حمایت مالی / Donation
 
 * **USDT (BEP20):** `0x9e947bc092981ceb6d059c3b24bfab95d5de8f89`
 
 ---
-Telegram: [@MilooliM](https://t.me/MilooliM)
+
+## 📮 ارتباط
+
+* کانال تلگرام: [@MrV2R](https://t.me/MrV2R)
+* آیدی سازنده: [@MilooliM](https://t.me/MilooliM)
+
 *Built with ❤️ by MrV2R.*

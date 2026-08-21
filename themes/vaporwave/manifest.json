@@ -1,0 +1,18 @@
+{
+  "id": "theme.vaporwave",
+  "type": "theme",
+  "name": "Vaporwave",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Retro-futurist vaporwave theme: a slatted sun sets over a scrolling perspective grid with chrome type and neon pinks.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

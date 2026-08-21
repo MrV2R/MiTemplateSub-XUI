@@ -1,0 +1,17 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build output of `MiXui build`
+dist/
+
+# Local scratch
+*.log
+*.bak
+tmp/

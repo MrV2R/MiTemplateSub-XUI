@@ -1,0 +1,18 @@
+{
+  "id": "theme.cassette",
+  "type": "theme",
+  "name": "Cassette",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Analog cassette theme: two reels wind in real proportion to used and remaining traffic behind a tape window.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

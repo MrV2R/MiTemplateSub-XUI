@@ -1,0 +1,18 @@
+{
+  "id": "theme.vinyl",
+  "type": "theme",
+  "name": "Vinyl",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Turntable theme: a grooved record spins under a tonearm whose angle tracks consumed traffic, with a warm gold label.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

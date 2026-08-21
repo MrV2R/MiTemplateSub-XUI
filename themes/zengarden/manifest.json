@@ -1,0 +1,18 @@
+{
+  "id": "theme.zengarden",
+  "type": "theme",
+  "name": "Zen Garden",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Japanese dry-garden theme: raked sand ripples radiate from a stone and are drawn in proportion to remaining traffic.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

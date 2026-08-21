@@ -1,0 +1,18 @@
+{
+  "id": "theme.lavalamp",
+  "type": "theme",
+  "name": "Lava Lamp",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Lava-lamp theme: gooey blobs drift behind a glass tube whose liquid level tracks remaining traffic.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

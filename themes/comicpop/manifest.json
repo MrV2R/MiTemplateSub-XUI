@@ -1,0 +1,18 @@
+{
+  "id": "theme.comicpop",
+  "type": "theme",
+  "name": "Comic Pop",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Pop-art comic theme: halftone dot backdrop, heavy ink outlines with offset shadows and a starburst that calls out usage.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

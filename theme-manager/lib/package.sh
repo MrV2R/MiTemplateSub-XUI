@@ -57,8 +57,16 @@ install_package() {
     local zip_file="$cache_dir/archives/${package_id}-${target_version}.zip"
     download_theme "$package_url" "$zip_file" || return 1
 
-    log_info "Validating checksum..."
-    validate_checksum "$zip_file" "$package_checksum" || return 1
+    if [[ -n "$package_checksum" ]]; then
+        log_info "Validating checksum..."
+        if ! validate_checksum "$zip_file" "$package_checksum"; then
+            rm -f "$zip_file"
+            log_error "Download does not match the registry checksum. Nothing was installed."
+            return 1
+        fi
+    else
+        log_warn "No checksum published for $package_id v$target_version; skipping verification."
+    fi
 
     local extract_dir="$cache_dir/$package_id"
     safe_remove_dir "$extract_dir"
@@ -83,9 +91,8 @@ install_package() {
     local theme_install_dir="$install_dir/$package_id"
 
     log_info "Installing to $theme_install_dir..."
-    safe_create_dir "$theme_install_dir"
-    
     backup_theme "$theme_install_dir" "$cache_dir/backups"
+    safe_create_dir "$theme_install_dir"
 
     safe_copy "$target_dir/"* "$theme_install_dir/"
     
@@ -102,14 +109,22 @@ remove_package() {
     # When removing, we might want to specify which package to remove if there are multiple.
     local package_id="$2"
     if [[ -z "$package_id" ]]; then
-        log_error "Usage: neotemplate remove <package_id>"
+        log_error "Usage: MiXui remove <package_id>"
         return 1
     fi
     local theme_install_dir="$install_dir/$package_id"
-    
+
+    if [[ ! -d "$theme_install_dir" ]]; then
+        log_error "Theme '$package_id' is not installed in $install_dir"
+        return 1
+    fi
+
     log_info "Removing package $package_id..."
     safe_remove_dir "$theme_install_dir"
     log_info "Package removed."
+    echo ""
+    log_warn "If your panel still points at ${theme_install_dir}/ , clear or change"
+    log_warn "Panel Settings -> Subscription -> Sub Theme Directory, then press Save."
 }
 
 list_installed_packages() {

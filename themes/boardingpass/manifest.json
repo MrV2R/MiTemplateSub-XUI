@@ -1,0 +1,18 @@
+{
+  "id": "theme.boardingpass",
+  "type": "theme",
+  "name": "Boarding Pass",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Airline ticket theme: perforated stub, barcode strip and a dashed flight path where the plane sits at your current usage.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

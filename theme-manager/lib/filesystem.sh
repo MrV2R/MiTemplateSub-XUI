@@ -27,7 +27,7 @@ extract_zip() {
 backup_theme() {
     local current_dir="$1"
     local backup_dir="$2"
-    if [[ -d "$current_dir" ]]; then
+    if [[ -d "$current_dir" && -f "$current_dir/manifest.json" ]]; then
         safe_create_dir "$backup_dir"
         local timestamp=$(date +%s)
         safe_copy "$current_dir" "${backup_dir}/backup_${timestamp}"

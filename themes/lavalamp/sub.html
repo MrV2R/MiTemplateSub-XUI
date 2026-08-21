@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiTemplateSub-XUI &middot; Lava Lamp</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Vazirmatn:wght@400;500;700&display=swap');
+/* =====================================================================
+   Lava Lamp — a warm glass tube where the liquid level is your remaining data
+   MiTemplateSub-XUI · https://github.com/MrV2R/MiTemplateSub-XUI
+   ===================================================================== */
+:root{
+  --font-body:'Outfit','Vazirmatn',sans-serif;
+  --font-display:'Outfit','Vazirmatn',sans-serif;
+  --font-mono:'Outfit',monospace;
+  --radius:18px;
+  --bg:#150A20; --surface:#1F1030; --line:#3C1F55;
+  --text:#F7EBFF; --text-2:#C6A6DE; --faint:#8F6FAA;
+  --accent:#FF7A59; --on-accent:#1B0C26;
+  --success:#7CE0B0; --danger:#FF5E7E;
+  --chip-bg:#2A1440; --chip-fg:#FFA98F;
+  --dock-shadow:rgba(255,122,89,.5);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;position:relative}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit}
+.container{max-width:540px;margin:0 auto;padding:34px 20px 136px;position:relative;z-index:3}
+
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:26px}
+.id-block{min-width:0}
+.header h1{margin:0;font-family:var(--font-display);font-size:1.22rem;font-weight:700;
+  letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eyebrow{margin:6px 0 0;font-size:.7rem;color:var(--faint);letter-spacing:.08em}
+.badge{flex:none;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--text-2)}
+.badge-success{color:var(--success);border-color:var(--success)}
+.badge-danger{color:var(--danger);border-color:var(--danger)}
+
+.hero{position:relative;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+.cell .k{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.cell .v{margin-top:5px;font-family:var(--font-display);font-size:1.02rem;font-weight:700}
+
+.section-title{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;
+  font-family:var(--font-display);font-size:1.02rem;font-weight:700}
+.section-title .count{font-size:.66rem;font-weight:600;color:var(--faint);
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+
+.config-card{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 13px;margin-bottom:9px;transition:transform .2s,border-color .2s}
+.config-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.config-id{display:flex;align-items:center;gap:10px;min-width:0}
+.proto-chip{flex:none;min-width:34px;height:26px;padding:0 7px;border-radius:7px;display:flex;
+  align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.6rem;
+  font-weight:700;background:var(--chip-bg);color:var(--chip-fg)}
+.config-name{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.config-actions{display:flex;gap:7px;flex:none}
+.empty-state{padding:22px;text-align:center;font-size:.8rem;color:var(--faint);
+  border:1px dashed var(--line);border-radius:var(--radius)}
+
+.btn{font-family:var(--font-body);font-size:.74rem;font-weight:700;cursor:pointer;
+  padding:8px 13px;border-radius:9px;border:1px solid var(--line);
+  background:transparent;color:var(--text-2);transition:.2s}
+.btn:hover{color:var(--accent);border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+.btn-block{display:block;width:100%;text-align:center;text-decoration:none;padding:12px;margin-bottom:10px}
+
+.footer{margin-top:28px;text-align:center;font-size:.68rem;color:var(--faint);line-height:1.9}
+.footer a{color:var(--text-2);text-decoration:none;border-bottom:1px dotted var(--line)}
+
+.dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;cursor:pointer;
+  display:flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;
+  font-size:.78rem;font-weight:700;background:var(--accent);color:var(--on-accent);
+  box-shadow:0 14px 34px -12px var(--dock-shadow);border:none;font-family:var(--font-body)}
+.dock:active{transform:translateX(-50%) scale(.97)}
+
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;
+  justify-content:center;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-content{width:100%;max-width:480px;padding:24px 20px;background:var(--surface);
+  border:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(18px);transition:transform .28s}
+.modal-overlay.open .modal-content{transform:translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-head h2{margin:0;font-family:var(--font-display);font-size:1.05rem}
+@media(min-width:540px){.modal-overlay{align-items:center}.modal-content{border-radius:16px}}
+
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;opacity:0;
+  padding:10px 18px;border-radius:999px;font-size:.76rem;font-weight:700;
+  background:var(--accent);color:var(--on-accent);transition:opacity .25s;pointer-events:none}
+
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* ---- Lava Lamp personality ---- */
+
+body{background:radial-gradient(800px 500px at 50% 110%,#3A1348 0%,rgba(58,19,72,0) 60%),var(--bg)}
+.goo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3}
+.lamp{display:flex;gap:18px;align-items:stretch;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:20px 18px}
+.tube{position:relative;width:78px;flex:none;border-radius:38px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset -8px 0 16px rgba(0,0,0,.4)}
+.tube .liquid{position:absolute;left:0;right:0;bottom:0;height:0;
+  background:linear-gradient(180deg,#FF9E6B,#FF5E7E 55%,#B14BC9);
+  transition:height 1.5s cubic-bezier(.3,.9,.3,1)}
+.tube .liquid::before{content:"";position:absolute;top:-9px;left:0;right:0;height:18px;border-radius:50%;
+  background:#FFB58C;opacity:.85;animation:wob 3.4s ease-in-out infinite}
+@keyframes wob{50%{transform:translateY(3px) scaleX(1.06)}}
+.tube .bub{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.5);animation:up 6s linear infinite}
+@keyframes up{0%{bottom:4%;opacity:0}15%{opacity:.9}100%{bottom:96%;opacity:0}}
+.tube .glass{position:absolute;inset:0;border-radius:38px;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,.22) 0 14%,transparent 26%)}
+.lampinfo{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.lampinfo .num{font-size:2.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.lampinfo .unit{font-size:.82rem;color:var(--accent);font-weight:600;margin-top:2px}
+.lampinfo .lbl{font-size:.64rem;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:8px}
+.lampinfo .rows{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:7px}
+.lampinfo .rows div{display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-2)}
+.lampinfo .rows b{color:var(--text);font-weight:600}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body class="t-lavalamp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/>
+  <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter>
+</defs></svg>
+<svg class="goo" id="goo" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g filter="url(#gooey)" fill="#FF6A5E">
+    <circle class="blob" cx="80" cy="640" r="38"/>
+    <circle class="blob" cx="310" cy="700" r="30"/>
+    <circle class="blob" cx="200" cy="770" r="46"/>
+    <circle class="blob" cx="330" cy="520" r="24"/>
+    <circle class="blob" cx="70" cy="430" r="18"/>
+  </g>
+</svg>
+<div id="raw-data" style="display:none"
+  data-up="{{ .uploadByte }}"
+  data-down="{{ .downloadByte }}"
+  data-total="{{ .totalByte }}"
+  data-expire="{{ .expire }}"></div>
+
+<div id="toast" class="toast"></div>
+
+<main class="container">
+  <header class="header">
+    <div class="id-block">
+      <h1>{{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}</h1>
+      <p class="eyebrow">Subscription overview</p>
+    </div>
+    <span class="badge {{ if .enabled }}badge-success{{ else }}badge-danger{{ end }}">
+      {{ if .enabled }}Active{{ else }}Disabled{{ end }}
+    </span>
+  </header>
+
+  <section class="hero">
+    <div class="lamp">
+      <div class="tube">
+        <div class="liquid" id="lv-liquid"></div>
+        <span class="bub" style="animation-delay:-1s"></span>
+        <span class="bub" style="animation-delay:-3.4s;margin-left:-14px"></span>
+        <span class="bub" style="animation-delay:-5s;margin-left:10px"></span>
+        <div class="glass"></div>
+      </div>
+      <div class="lampinfo">
+        <div class="num" id="hero-num">-</div>
+        <div class="unit" id="hero-unit"></div>
+        <div class="lbl">Remaining</div>
+        <div class="rows">
+          <div><span>Used</span><b>{{ .used }}</b></div>
+          <div><span>Total</span><b>{{ .total }}</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="cell"><div class="k">Used</div><div class="v">{{ .used }}</div></div>
+    <div class="cell"><div class="k">Days left</div><div class="v" id="days-left">-</div></div>
+    <div class="cell"><div class="k">Uploaded</div><div class="v">{{ .upload }}</div></div>
+    <div class="cell"><div class="k">Downloaded</div><div class="v">{{ .download }}</div></div>
+  </section>
+
+  <section>
+    <div class="section-title">Configurations <span class="count" id="config-count">0</span></div>
+    <div id="raw-links-container" style="display:none">
+      {{ range .links }}
+      <div class="raw-link">{{ . }}</div>
+      {{ end }}
+    </div>
+    <div id="configs-container"></div>
+  </section>
+
+  <footer class="footer">
+    <p>{{ .subTitle }}</p>
+    <p><a href="https://github.com/MrV2R/MiTemplateSub-XUI" target="_blank" rel="noopener">MiTemplateSub-XUI</a>
+       &middot; <a href="https://t.me/MrV2R" target="_blank" rel="noopener">@MrV2R</a></p>
+  </footer>
+</main>
+
+<button class="dock" onclick="openModal('action-modal')">Quick actions</button>
+
+<div class="modal-overlay" id="action-modal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2>Quick actions</h2>
+      <button class="btn" onclick="closeModal('action-modal')">Close</button>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="copyToClipboard('{{ .subUrl }}', 'Subscription link copied')">Copy subscription link</button>
+    <a class="btn btn-block" href="v2rayng://install-sub?url={{ .subUrl }}&amp;name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to V2RayNG / v2rayN</a>
+    <a class="btn btn-block" href="v2ray://install-sub?url={{ .subUrl }}&amp;name={{ range $i, $e := .emails }}{{ if eq $i 0 }}{{ $e }}{{ end }}{{ end }}">Import to Shadowrocket / iOS</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal-content" style="text-align:center">
+    <h3 id="qr-title" style="font-size:.78rem;word-break:break-all;margin:0 0 14px"></h3>
+    <div style="display:inline-block;padding:14px;border-radius:12px;background:#F7EBFF"><canvas id="qr-canvas"></canvas></div>
+    <button class="btn btn-block" style="margin-top:18px" onclick="closeModal('qr-modal')">Close</button>
+  </div>
+</div>
+
+<script>
+var QR_BG='#F7EBFF', QR_FG='#150A20';
+var DICT_FA={"Active": "فعال", "Disabled": "غیرفعال", "Remaining": "باقی‌مانده", "Used": "مصرف‌شده", "Days left": "روز باقی‌مانده", "Uploaded": "آپلود", "Downloaded": "دانلود", "Total": "کل حجم", "Configurations": "کانفیگ‌ها", "Quick actions": "عملیات سریع", "Copy subscription link": "کپی لینک اشتراک", "Import to V2RayNG / v2rayN": "افزودن به V2RayNG / v2rayN", "Import to Shadowrocket / iOS": "افزودن به Shadowrocket / iOS", "Close": "بستن", "No configs available": "کانفیگی موجود نیست", "Copy": "کپی", "QR": "کیو‌آر", "Unlimited": "نامحدود", "Details": "جزئیات", "Status": "وضعیت", "Max allowed": "حجم مجاز", "Total uploaded": "کل آپلود", "Total downloaded": "کل دانلود", "Expiration date": "تاریخ انقضا", "Data left": "حجم باقی‌مانده", "Traffic": "ترافیک"};
+
+var RAW = document.getElementById('raw-data');
+function n(a){return parseInt(RAW.getAttribute(a)||'0',10);}
+function formatBytes(b){
+  if(!b||b<=0) return '0.00 B';
+  var k=1024,s=['B','KB','MB','GB','TB','PB'],i=Math.floor(Math.log(b)/Math.log(k));
+  return parseFloat((b/Math.pow(k,i)).toFixed(2))+' '+s[i];
+}
+function calcState(){
+  var up=n('data-up'),down=n('data-down'),total=n('data-total');
+  var used=up+down, unlimited=(total===0);
+  var rem=unlimited?0:Math.max(0,total-used);
+  var pct=unlimited?0:Math.min(100,Math.max(0,(used/total)*100));
+  var expire=n('data-expire'), days=null, expiryText='Unlimited';
+  if(expire>0){
+    var d=new Date(expire*1000);
+    days=Math.max(0,Math.ceil((d-new Date())/86400000));
+    expiryText=d.toLocaleDateString();
+  }
+  return {up:up,down:down,total:total,used:used,rem:rem,pct:pct,unlimited:unlimited,
+          days:days,expiryText:expiryText,
+          remStr:unlimited?'\u221E':formatBytes(rem),usedStr:formatBytes(used),
+          remNum:unlimited?'\u221E':formatBytes(rem).split(' ')[0],
+          remUnit:unlimited?'':(formatBytes(rem).split(' ')[1]||'')};
+}
+function setText(id,v){var e=document.getElementById(id); if(e) e.innerText=v;}
+
+function initCommon(st){
+  setText('days-left', st.days===null?'\u221E':String(st.days));
+  setText('adv-expiry', st.expiryText);
+}
+
+function copyToClipboard(text,msg){
+  if(!text) return;
+  var show=function(){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.innerText=msg||'Copied'; t.style.opacity='1';
+    setTimeout(function(){t.style.opacity='0';},1800);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(show).catch(function(){fallbackCopy(text,show);});
+  } else fallbackCopy(text,show);
+}
+function fallbackCopy(text,cb){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.setAttribute('readonly','');
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{document.execCommand('copy'); cb();}catch(e){}
+  document.body.removeChild(ta);
+}
+function showQR(link,name){
+  var m=document.getElementById('qr-modal'),t=document.getElementById('qr-title'),c=document.getElementById('qr-canvas');
+  if(!m||!t||!c) return;
+  t.innerText=name;
+  new QRious({element:c,value:link,size:210,background:QR_BG,foreground:QR_FG});
+  m.classList.add('open');
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+var PROTO_LABEL={vless:'VLESS',vmess:'VMESS',trojan:'TROJAN',ss:'SS',shadowsocks:'SS',socks:'SOCKS',hysteria2:'HY2',tuic:'TUIC'};
+function renderConfigs(){
+  var box=document.getElementById('configs-container'),
+      raw=document.getElementById('raw-links-container'),
+      countEl=document.getElementById('config-count');
+  if(!box||!raw) return;
+  var els=raw.querySelectorAll('.raw-link'), links=[];
+  for(var i=0;i<els.length;i++){var t=els[i].innerText.trim(); if(t) links.push(t);}
+  if(countEl) countEl.innerText=links.length;
+  if(!links.length){box.innerHTML='<div class="empty-state">No configs available</div>';return;}
+  var html='';
+  for(var j=0;j<links.length;j++){
+    var link=links[j],name='Config '+(j+1),proto='vpn';
+    try{
+      var h=link.indexOf('#'); if(h!==-1) name=decodeURIComponent(link.substring(h+1));
+      var p=link.indexOf('://'); if(p!==-1) proto=link.substring(0,p).toLowerCase();
+    }catch(e){}
+    var safeName=name.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    var safeLink=link.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    var chip=PROTO_LABEL[proto]||proto.slice(0,5).toUpperCase();
+    html+='<div class="config-card">'
+       +  '<div class="config-id"><span class="proto-chip">'+chip+'</span>'
+       +  '<span class="config-name">'+safeName+'</span></div>'
+       +  '<div class="config-actions">'
+       +  '<button class="btn" onclick="copyToClipboard(\''+safeLink+'\', \'Config copied\')">Copy</button>'
+       +  '<button class="btn btn-primary" onclick="showQR(\''+safeLink+'\', \''+safeName+'\')">QR</button>'
+       +  '</div></div>';
+  }
+  box.innerHTML=html;
+}
+
+document.addEventListener('click',function(e){
+  ['action-modal','qr-modal'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el&&e.target===el) el.classList.remove('open');
+  });
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var st=calcState();
+  renderConfigs();
+  initCommon(st);
+  try{ applyHero(st); }catch(e){}
+});
+
+/* Persian (RTL) enhancer */
+(function(){
+  var isFa=(navigator.language||'').toLowerCase().indexOf('fa')===0;
+  if(!isFa) return;
+  var dict=DICT_FA;
+  document.addEventListener('DOMContentLoaded',function(){
+    document.documentElement.dir='rtl'; document.documentElement.lang='fa';
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),node;
+    while((node=w.nextNode())){
+      var p=node.parentNode;
+      if(!p||p.id==='raw-links-container'||(p.classList&&p.classList.contains('raw-link'))) continue;
+      var t=node.nodeValue.trim();
+      if(dict[t]) node.nodeValue=node.nodeValue.replace(t,dict[t]);
+    }
+  });
+})();
+
+/* ---- Lava Lamp signature ---- */
+
+function applyHero(st){
+  document.getElementById('hero-num').innerText=st.remNum;
+  document.getElementById('hero-unit').innerText=st.unlimited?'Unlimited':st.remUnit;
+  var left=st.unlimited?100:(100-st.pct);
+  setTimeout(function(){document.getElementById('lv-liquid').style.height=Math.max(4,left)+'%';},260);
+}
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var blobs=document.querySelectorAll('#goo .blob'); if(!blobs.length) return;
+  var st=[];
+  blobs.forEach(function(b,i){st.push({y:parseFloat(b.getAttribute('cy')),sp:0.22+i*0.12,
+    x:parseFloat(b.getAttribute('cx')),a:i});});
+  (function loop(){
+    for(var i=0;i<blobs.length;i++){
+      var s=st[i]; s.y-=s.sp; s.a+=0.012;
+      if(s.y< -90){s.y=880; }
+      blobs[i].setAttribute('cy',s.y.toFixed(1));
+      blobs[i].setAttribute('cx',(s.x+Math.sin(s.a)*26).toFixed(1));
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+</script>
+</body>
+</html>

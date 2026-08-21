@@ -1,0 +1,18 @@
+{
+  "id": "theme.mission",
+  "type": "theme",
+  "name": "Mission Control",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Apollo-era mission-control theme: amber telemetry console with a T-minus clock, a live oscilloscope trace and status lamps.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

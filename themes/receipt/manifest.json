@@ -1,0 +1,18 @@
+{
+  "id": "theme.receipt",
+  "type": "theme",
+  "name": "Receipt",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Thermal receipt theme: torn paper edges, dotted rules, itemised upload/download lines and a printed balance with a barcode.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

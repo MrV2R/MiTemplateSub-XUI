@@ -1,0 +1,18 @@
+{
+  "id": "theme.metroline",
+  "type": "theme",
+  "name": "Metro Line",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Transit-map theme: quota drawn as a metro line with four stations and a train marker parked at current usage.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

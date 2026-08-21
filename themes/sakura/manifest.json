@@ -1,0 +1,18 @@
+{
+  "id": "theme.sakura",
+  "type": "theme",
+  "name": "Sakura",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Cherry-blossom theme: petals drift across a warm paper backdrop while a five-petal ring tracks remaining traffic.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}

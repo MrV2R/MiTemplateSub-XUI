@@ -1,0 +1,18 @@
+{
+  "id": "theme.blueprint",
+  "type": "theme",
+  "name": "Blueprint",
+  "version": "1.0.0",
+  "author": "MrV2R",
+  "description": "Technical drafting theme: cyan grid paper, dimension-line traffic meter with arrow terminators and a revision stamp block.",
+  "minPanelVersion": "2.0.0",
+  "license": "MIT",
+  "preview": "assets/images/preview.png",
+  "features": [
+    "responsive",
+    "clipboard",
+    "qr-code",
+    "rtl-fa",
+    "animations"
+  ]
+}
